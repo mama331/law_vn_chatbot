@@ -1,0 +1,22 @@
+# Crawler config for https://vbpl.vn/
+base_url: "https://vbpl.vn"
+api_base_url: "https://vbpl-bientap-gateway.moj.gov.vn/api"
+
+# Change this path whenever you want to store Markdown files somewhere else.
+output_dir: "data/vbpl_md"
+
+# State files keep downloaded document numbers and URL hashes so reruns skip duplicates.
+state_dir: "data/state"
+
+limit: 200
+page_size: 50
+agency_level: "TRUNG_UONG"
+request_timeout: 30
+delay_seconds: 0.8
+max_pages_to_scan: 2500
+
+start_urls:
+  - "https://vbpl.vn/TW/Pages/home.aspx"
+  - "https://vbpl.vn/pages/portal.aspx"
+
+user_agent: "be-chatbot-law-vbpl-crawler/0.1 (+https://vbpl.vn/)"

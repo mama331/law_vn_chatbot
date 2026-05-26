@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/state/
+data/vbpl_md/
+data/embeddings/
+.env
+.DS_Store
