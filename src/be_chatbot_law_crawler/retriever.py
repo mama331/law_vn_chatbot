@@ -11,6 +11,7 @@ from pathlib import Path
 from openai import OpenAI
 from qdrant_client import QdrantClient
 
+from .qdrant_utils import build_qdrant_client
 from .retrieval_settings import RetrievalSettings
 from .text_format import clean_text
 
@@ -93,7 +94,7 @@ class QdrantRetriever:
         qdrant_api_key = os.environ.get(settings.qdrant.api_key_env)
         if not qdrant_url:
             raise RuntimeError(f"Missing {settings.qdrant.url_env} in environment.")
-        self.qdrant = QdrantClient(url=qdrant_url, api_key=qdrant_api_key)
+        self.qdrant = build_qdrant_client(qdrant_url, qdrant_api_key)
         self.keyword_index = KeywordIndex(settings.chunks_file) if settings.hybrid else None
 
     def search(self, query: str, top_k: int | None = None) -> list[SearchResult]:

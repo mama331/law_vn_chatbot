@@ -14,6 +14,7 @@ from tqdm import tqdm
 
 from .chunking import Chunk
 from .embedding_settings import EmbeddingSettings
+from .qdrant_utils import build_qdrant_client
 
 
 class OpenAIEmbedder:
@@ -59,7 +60,7 @@ class OpenAIEmbedder:
         if not qdrant_url:
             raise RuntimeError(f"Missing {self.settings.qdrant.url_env} in environment.")
 
-        client = QdrantClient(url=qdrant_url, api_key=qdrant_api_key)
+        client = build_qdrant_client(qdrant_url, qdrant_api_key)
         written = 0
         collection_ready = False
 
