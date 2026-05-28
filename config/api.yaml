@@ -1,0 +1,4 @@
+# FastAPI config for the VBPL RAG service.
+rag_config: "config/rag.yaml"
+host: "127.0.0.1"
+port: 8000

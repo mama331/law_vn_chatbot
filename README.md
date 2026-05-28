@@ -78,3 +78,17 @@ uv run vbpl-ask "Quyền của công dân trong việc tiếp cận thông tin g
 ```
 
 Config model trả lời và giới hạn context nằm ở `config/rag.yaml`.
+
+## FastAPI service
+
+Chạy API local:
+
+```bash
+uv run vbpl-api --config config/api.yaml
+```
+
+Endpoints:
+
+- `GET /health`
+- `POST /search` với body `{"query": "...", "top_k": 5}`
+- `POST /ask` với body `{"question": "...", "top_k": 6}`
