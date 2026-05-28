@@ -89,7 +89,7 @@ class LegalMarkdownChunker:
 
                 if level == "###" or ARTICLE_RE.match(heading_text):
                     flush()
-                    current_article = heading_text
+                    current_article = article_label(heading_text)
                     current_heading = heading_text
                     buffer.append(heading_text)
                     continue
@@ -211,3 +211,19 @@ class LegalMarkdownChunker:
 
     def _document_no_from_path(self, path: Path) -> str:
         return path.stem.replace("-", " ")
+
+
+def article_label(text: str) -> str:
+    text = clean_text(text)
+    if len(text) <= 260:
+        return text
+
+    split_match = re.search(r"\s+(?=\d+\.\s)", text)
+    if split_match and split_match.start() >= 12:
+        return text[: split_match.start()].strip()
+
+    sentence_match = re.search(r"(?<=[.!?;:])\s+", text)
+    if sentence_match and sentence_match.start() >= 12:
+        return text[: sentence_match.start()].strip()
+
+    return text[:260].rstrip(" ,;:") + "..."

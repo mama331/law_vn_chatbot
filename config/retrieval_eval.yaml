@@ -1,0 +1,27 @@
+top_k: 5
+
+cases:
+  - name: "semantic_access_to_information"
+    query: "Luật tiếp cận thông tin quy định gì?"
+    expected_any:
+      - "Luật TIẾP CẬN THÔNG TIN"
+
+  - name: "article_citizen_rights"
+    query: "quyền và nghĩa vụ của công dân trong việc tiếp cận thông tin"
+    expected_any:
+      - "Điều 8. Quyền và nghĩa vụ của công dân"
+
+  - name: "exact_byt_document_number"
+    query: "Thông tư 11/2026/TT-BYT"
+    expected_any:
+      - "Thong-tu-11-2026-TT-BYT"
+
+  - name: "fetal_sex_disclosure"
+    query: "các bệnh được tiết lộ giới tính thai nhi để chẩn đoán và điều trị"
+    expected_any:
+      - "giới tính thai nhi"
+
+  - name: "bank_license"
+    query: "điều kiện cấp giấy phép ngân hàng"
+    expected_any:
+      - "Giấy phép"

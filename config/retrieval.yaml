@@ -1,0 +1,17 @@
+# Retrieval config for Qdrant-backed VBPL search.
+chunks_file: "data/embeddings/chunks.jsonl"
+
+model: "text-embedding-3-large"
+dimensions: null
+
+top_k: 5
+candidate_k: 40
+hybrid: true
+dedupe: true
+vector_weight: 0.78
+keyword_weight: 0.22
+
+qdrant:
+  collection_name: "vbpl_law_chunks"
+  url_env: "QDRANT_URL"
+  api_key_env: "QDRANT_API_KEY"

@@ -56,3 +56,17 @@ Nếu muốn ghi thêm JSONL có vector:
 ```bash
 uv run vbpl-embed --config config/embedding.yaml --target both
 ```
+
+## Search thử retrieval
+
+```bash
+uv run vbpl-search "điều kiện cấp giấy phép ngân hàng" --top-k 5
+```
+
+Kết quả trả về score, tên văn bản, vị trí điều/chương, URL nguồn và đoạn trích. Config nằm ở `config/retrieval.yaml`.
+
+Chạy bộ kiểm tra retrieval mẫu:
+
+```bash
+uv run vbpl-eval-retrieval
+```
