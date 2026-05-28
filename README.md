@@ -70,3 +70,11 @@ Chạy bộ kiểm tra retrieval mẫu:
 ```bash
 uv run vbpl-eval-retrieval
 ```
+
+## Hỏi đáp RAG
+
+```bash
+uv run vbpl-ask "Quyền của công dân trong việc tiếp cận thông tin gồm những gì?" --show-sources
+```
+
+Config model trả lời và giới hạn context nằm ở `config/rag.yaml`.

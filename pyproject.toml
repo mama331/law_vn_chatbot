@@ -21,6 +21,7 @@ dependencies = [
 vbpl-crawl = "be_chatbot_law_crawler.cli:main"
 vbpl-embed = "be_chatbot_law_crawler.embed_cli:main"
 vbpl-eval-retrieval = "be_chatbot_law_crawler.eval_retrieval_cli:main"
+vbpl-ask = "be_chatbot_law_crawler.ask_cli:main"
 vbpl-search = "be_chatbot_law_crawler.search_cli:main"
 
 [build-system]
