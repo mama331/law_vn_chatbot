@@ -102,15 +102,10 @@ def create_app(rag_config: Path = Path("config/rag.yaml")) -> FastAPI:
         request: AskRequest,
         app_state: AppState = Depends(get_state),
     ) -> AskResponse:
-        original_top_k = app_state.rag.settings.top_k
-        if request.top_k is not None:
-            app_state.rag.settings.top_k = request.top_k
         try:
-            answer = app_state.rag.ask(request.question)
+            answer = app_state.rag.ask(request.question, top_k=request.top_k)
         except Exception as exc:
             raise HTTPException(status_code=502, detail=str(exc)) from exc
-        finally:
-            app_state.rag.settings.top_k = original_top_k
 
         return answer_to_response(answer)
 
@@ -161,7 +156,7 @@ def main() -> None:
         settings.port = args.port
 
     uvicorn.run(
-        "be_chatbot_law_crawler.api:create_app",
+        "be_chatbot_core.api:create_app",
         host=settings.host,
         port=settings.port,
         reload=args.reload,

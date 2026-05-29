@@ -5,7 +5,10 @@ import math
 import os
 import re
 import unicodedata
+from collections import Counter, defaultdict
 from dataclasses import dataclass
+from functools import lru_cache
+from heapq import nlargest
 from pathlib import Path
 
 from openai import OpenAI
@@ -29,6 +32,16 @@ class SearchResult:
     payload: dict
 
 
+@dataclass(frozen=True)
+class KeywordRow:
+    payload: dict
+    haystack_norm: str
+    title_norm: str
+    article_norm: str
+    document_no_norm: str
+    token_counts: Counter[str]
+
+
 class KeywordIndex:
     def __init__(self, chunks_file: Path) -> None:
         self.rows: list[dict] = []
@@ -36,6 +49,11 @@ class KeywordIndex:
             with chunks_file.open("r", encoding="utf-8") as file:
                 self.rows = [json.loads(line) for line in file if line.strip()]
         self.by_chunk_id = {str(row.get("chunk_id")): row for row in self.rows}
+        self.index_rows = [self._index_row(row) for row in self.rows]
+        self.postings: dict[str, set[int]] = defaultdict(set)
+        for row_index, indexed in enumerate(self.index_rows):
+            for token in indexed.token_counts:
+                self.postings[token].add(row_index)
 
     def search(self, query: str, limit: int) -> list[tuple[dict, float]]:
         query_norm = normalize_for_search(query)
@@ -43,47 +61,56 @@ class KeywordIndex:
         if not query_tokens:
             return []
 
+        candidate_indexes: set[int] = set()
+        for token in query_tokens:
+            candidate_indexes.update(self.postings.get(token, set()))
+
         scored: list[tuple[dict, float]] = []
-        for row in self.rows:
-            haystack = " ".join(
-                str(row.get(key, ""))
-                for key in ("document_title", "document_no", "section", "article", "text")
-            )
-            haystack_norm = normalize_for_search(haystack)
+        for row_index in candidate_indexes:
+            indexed = self.index_rows[row_index]
             score = 0.0
 
-            if query_norm and query_norm in haystack_norm:
+            if query_norm and query_norm in indexed.haystack_norm:
                 score += 6.0
 
-            title_norm = normalize_for_search(str(row.get("document_title", "")))
-            article_norm = normalize_for_search(str(row.get("article", "")))
-            document_no_norm = normalize_for_search(str(row.get("document_no", "")))
-
-            if query_norm and query_norm in title_norm:
+            if query_norm and query_norm in indexed.title_norm:
                 score += 30.0
-            if query_norm and query_norm in document_no_norm:
+            if query_norm and query_norm in indexed.document_no_norm:
                 score += 30.0
-            if all(token in title_norm for token in query_tokens):
+            if all(token in indexed.title_norm for token in query_tokens):
                 score += 10.0
-            if all(token in document_no_norm for token in query_tokens):
+            if all(token in indexed.document_no_norm for token in query_tokens):
                 score += 10.0
 
             for token in query_tokens:
-                token_hits = haystack_norm.count(token)
+                token_hits = indexed.token_counts.get(token, 0)
                 if token_hits:
                     score += 1.0 + math.log1p(token_hits)
-                if token in title_norm:
+                if token in indexed.title_norm:
                     score += 1.5
-                if token in article_norm:
+                if token in indexed.article_norm:
                     score += 1.25
-                if token in document_no_norm:
+                if token in indexed.document_no_norm:
                     score += 2.0
 
             if score > 0:
-                scored.append((row, score))
+                scored.append((indexed.payload, score))
 
-        scored.sort(key=lambda item: item[1], reverse=True)
-        return scored[:limit]
+        return nlargest(limit, scored, key=lambda item: item[1])
+
+    def _index_row(self, row: dict) -> KeywordRow:
+        haystack = " ".join(
+            str(row.get(key, ""))
+            for key in ("document_title", "document_no", "section", "article", "text")
+        )
+        return KeywordRow(
+            payload=row,
+            haystack_norm=normalize_for_search(haystack),
+            title_norm=normalize_for_search(str(row.get("document_title", ""))),
+            article_norm=normalize_for_search(str(row.get("article", ""))),
+            document_no_norm=normalize_for_search(str(row.get("document_no", ""))),
+            token_counts=Counter(tokenize(haystack)),
+        )
 
 
 class QdrantRetriever:
@@ -104,7 +131,7 @@ class QdrantRetriever:
 
         vector_response = self.qdrant.query_points(
             collection_name=self.settings.qdrant.collection_name,
-            query=query_vector,
+            query=list(query_vector),
             limit=candidate_k,
             with_payload=True,
             with_vectors=False,
@@ -154,12 +181,13 @@ class QdrantRetriever:
             ranked = dedupe_results(ranked)
         return ranked[:top_k]
 
-    def _embed_query(self, query: str) -> list[float]:
+    @lru_cache(maxsize=512)
+    def _embed_query(self, query: str) -> tuple[float, ...]:
         request = {"model": self.settings.model, "input": query}
         if self.settings.dimensions is not None:
             request["dimensions"] = self.settings.dimensions
         response = self.openai.embeddings.create(**request)
-        return response.data[0].embedding
+        return tuple(response.data[0].embedding)
 
 
 def normalize_for_search(value: str) -> str:

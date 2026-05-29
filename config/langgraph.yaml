@@ -1,0 +1,11 @@
+# LangGraph demo config for the VBPL RAG workflow.
+rag_config: "config/rag.yaml"
+
+# If retrieval returns no chunks, the graph routes to an insufficient-context answer.
+min_sources: 1
+
+# Keep this low because vector scores are normalized inside the retriever.
+min_best_score: 0.2
+
+# Attempt 1 uses the original question. Attempts 2 and 3 use rewritten queries.
+max_attempts: 3

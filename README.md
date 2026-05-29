@@ -1,18 +1,20 @@
 # be-chatbot-law
 
-Crawler 200 văn bản từ `https://vbpl.vn/` và lưu thành Markdown theo yêu cầu trong `spec.md`.
+VBPL legal RAG pipeline with Qdrant, FastAPI, and a LangGraph practice workflow.
 
-## Chạy bằng uv
+Crawler VBPL được tách riêng trong package `vbpl_external_crawler` và được xem như bước chuẩn bị dữ liệu bên ngoài. Phần app chính bắt đầu từ dữ liệu Markdown đã có trong `data/vbpl_md`.
+
+## External crawler
 
 ```bash
-uv sync
-uv run vbpl-crawl --config config/vbpl.yaml
+uv sync --extra crawler
+uv run --extra crawler vbpl-crawl --config config/vbpl.yaml
 ```
 
 Đổi thư mục lưu Markdown bằng cách sửa `output_dir` trong `config/vbpl.yaml`, hoặc override trực tiếp:
 
 ```bash
-uv run vbpl-crawl --config config/vbpl.yaml --output-dir /duong/dan/luu/tru
+uv run --extra crawler vbpl-crawl --config config/vbpl.yaml --output-dir /duong/dan/luu/tru
 ```
 
 Mỗi file `.md` có 2 dòng comment đầu:
@@ -23,6 +25,29 @@ Mỗi file `.md` có 2 dòng comment đầu:
 ```
 
 Crawler lưu trạng thái vào `state_dir` để chống trùng theo số hiệu văn bản và URL MD5 khi chạy lại.
+
+Code crawler nằm ở `src/vbpl_external_crawler`. Pipeline RAG chính nằm ở `src/be_chatbot_core`.
+
+Crawler dependencies được để trong optional extra `crawler` để production API không phải cài các thư viện chỉ dùng cho crawl như `beautifulsoup4`, `lxml`, `pypdf`, `python-docx`, `requests`.
+
+## Makefile quick commands
+
+Các lệnh hay dùng đã được gom vào `Makefile`:
+
+```bash
+make sync
+make api
+make search Q="điều kiện cấp giấy phép ngân hàng"
+make ask Q="Quyền của công dân trong việc tiếp cận thông tin gồm những gì?"
+make ask-graph Q="Quyền của công dân trong việc tiếp cận thông tin gồm những gì?"
+make embed-dry-run
+make embed
+make sync-crawler
+make crawl
+make docker-build
+```
+
+Performance notes and production tuning checklist are in `docs/performance.md`.
 
 ## Chunking và embedding
 
@@ -79,6 +104,21 @@ uv run vbpl-ask "Quyền của công dân trong việc tiếp cận thông tin g
 
 Config model trả lời và giới hạn context nằm ở `config/rag.yaml`.
 
+## LangGraph practice
+
+Branch `feature/LangGraph` có workflow học LangGraph tối giản:
+
+```txt
+START -> retrieve -> grade_context -> answer -> END
+                              \-> insufficient_context -> END
+```
+
+Chạy graph và in từng node:
+
+```bash
+uv run vbpl-ask-graph "Quyền của công dân trong việc tiếp cận thông tin gồm những gì?" --trace --show-sources
+```
+
 ## FastAPI service
 
 Chạy API local:
@@ -92,3 +132,42 @@ Endpoints:
 - `GET /health`
 - `POST /search` với body `{"query": "...", "top_k": 5}`
 - `POST /ask` với body `{"question": "...", "top_k": 6}`
+
+Test bằng command line:
+
+```bash
+curl -s http://127.0.0.1:8000/health
+
+curl -s http://127.0.0.1:8000/search \
+  -H 'content-type: application/json' \
+  -d '{"query":"quyền và nghĩa vụ của công dân trong việc tiếp cận thông tin","top_k":2}'
+
+curl -s http://127.0.0.1:8000/ask \
+  -H 'content-type: application/json' \
+  -d '{"question":"Quyền và nghĩa vụ của công dân trong việc tiếp cận thông tin gồm những gì?","top_k":4}'
+```
+
+## Docker production
+
+Build image:
+
+```bash
+make docker-build
+```
+
+The Dockerfile uses `python:3.14-alpine` to keep the production runtime small and reduce base-image CVE findings.
+
+Run container:
+
+```bash
+podman run -d \
+  --name be-chatbot-law-api \
+  --restart=always \
+  -e OPENAI_API_KEY="..." \
+  -e QDRANT_URL="https://qdrant.yeulaptrinh.edu.vn" \
+  -e QDRANT_API_KEY="..." \
+  -p 127.0.0.1:8000:8000 \
+  be-chatbot-law-api:latest
+```
+
+The container listens on `0.0.0.0:8000` internally, but the host binding above exposes it only on localhost. Put Caddy in front of `127.0.0.1:8000` for HTTPS.

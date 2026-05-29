@@ -33,8 +33,8 @@ class VBPLRAG:
         self.client = OpenAI()
         self.encoding = tiktoken.get_encoding("cl100k_base")
 
-    def ask(self, question: str) -> RAGAnswer:
-        results = self.retriever.search(question, top_k=self.settings.top_k)
+    def ask(self, question: str, top_k: int | None = None) -> RAGAnswer:
+        results = self.retriever.search(question, top_k=top_k or self.settings.top_k)
         context, sources = self._build_context(results)
         prompt = self._build_prompt(question, context)
 
