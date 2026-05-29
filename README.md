@@ -2,8 +2,6 @@
 
 VBPL legal RAG pipeline with Qdrant, FastAPI, and a LangGraph practice workflow.
 
-Crawler VBPL được tách riêng trong package `vbpl_external_crawler` và được xem như bước chuẩn bị dữ liệu bên ngoài. Phần app chính bắt đầu từ dữ liệu Markdown đã có trong `data/vbpl_md`.
-
 ## External crawler
 
 ```bash
