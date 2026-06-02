@@ -1,12 +1,18 @@
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
+from time import perf_counter
 
 import tiktoken
 from openai import OpenAI
 
+from .conversation_memory import ConversationTurn
 from .rag_settings import RAGSettings
 from .retriever import QdrantRetriever, SearchResult
+
+
+logger = logging.getLogger("uvicorn.error")
 
 
 @dataclass
@@ -33,11 +39,24 @@ class VBPLRAG:
         self.client = OpenAI()
         self.encoding = tiktoken.get_encoding("cl100k_base")
 
-    def ask(self, question: str, top_k: int | None = None) -> RAGAnswer:
-        results = self.retriever.search(question, top_k=top_k or self.settings.top_k)
-        context, sources = self._build_context(results)
-        prompt = self._build_prompt(question, context)
+    def ask(
+        self,
+        question: str,
+        top_k: int | None = None,
+        conversation: list[ConversationTurn] | None = None,
+    ) -> RAGAnswer:
+        total_started = perf_counter()
+        retrieval_started = perf_counter()
+        retrieval_query = self._build_retrieval_query(question, conversation or [])
+        results = self.retriever.search(retrieval_query, top_k=top_k or self.settings.top_k)
+        retrieval_ms = elapsed_ms(retrieval_started)
 
+        context_started = perf_counter()
+        context, sources = self._build_context(results)
+        prompt = self._build_prompt(question, context, conversation=conversation)
+        context_ms = elapsed_ms(context_started)
+
+        answer_started = perf_counter()
         response = self.client.responses.create(
             model=self.settings.answer_model,
             instructions=self.settings.system_prompt,
@@ -45,7 +64,26 @@ class VBPLRAG:
             temperature=self.settings.temperature,
             max_output_tokens=self.settings.max_output_tokens,
         )
+        answer_ms = elapsed_ms(answer_started)
+        logger.info(
+            "event=rag_latency total_ms=%.2f retrieval_ms=%.2f context_ms=%.2f "
+            "answer_ms=%.2f source_count=%d",
+            elapsed_ms(total_started),
+            retrieval_ms,
+            context_ms,
+            answer_ms,
+            len(sources),
+        )
         return RAGAnswer(answer=response.output_text.strip(), sources=sources)
+
+    def _build_retrieval_query(
+        self,
+        question: str,
+        conversation: list[ConversationTurn],
+    ) -> str:
+        if not conversation:
+            return question
+        return f"{conversation[-1].question}\n{question}"
 
     def _build_context(self, results: list[SearchResult]) -> tuple[str, list[Source]]:
         blocks: list[str] = []
@@ -91,8 +129,15 @@ class VBPLRAG:
             f"Nội dung:\n{text}"
         )
 
-    def _build_prompt(self, question: str, context: str) -> str:
+    def _build_prompt(
+        self,
+        question: str,
+        context: str,
+        conversation: list[ConversationTurn] | None = None,
+    ) -> str:
+        conversation_text = self._format_conversation(conversation or [])
         return (
+            f"LỊCH SỬ HỘI THOẠI GẦN ĐÂY:\n{conversation_text}\n\n"
             f"CÂU HỎI:\n{question}\n\n"
             f"NGUỒN:\n{context or 'Không có nguồn phù hợp.'}\n\n"
             "QUY TẮC KIỂM TRA CĂN CỨ:\n"
@@ -102,8 +147,22 @@ class VBPLRAG:
             f"YÊU CẦU ĐỊNH DẠNG:\n{self.settings.answer_template}\n"
         )
 
+    def _format_conversation(self, conversation: list[ConversationTurn]) -> str:
+        if not conversation:
+            return "Không có."
+        blocks = [
+            f"Lượt {index}:\nNgười dùng: {turn.question}\nTrợ lý: {turn.answer}"
+            for index, turn in enumerate(conversation, start=1)
+        ]
+        text = "\n\n".join(blocks)
+        return self._trim_to_tokens(text, self.settings.max_memory_tokens)
+
     def _trim_to_tokens(self, text: str, max_tokens: int) -> str:
         tokens = self.encoding.encode(text)
         if len(tokens) <= max_tokens:
             return text
         return self.encoding.decode(tokens[:max_tokens]).rstrip() + "\n...[đã rút gọn]"
+
+
+def elapsed_ms(started: float) -> float:
+    return (perf_counter() - started) * 1000

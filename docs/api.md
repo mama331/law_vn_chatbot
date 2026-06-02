@@ -64,6 +64,50 @@ QDRANT_URL=https://qdrant.yeulaptrinh.edu.vn
 QDRANT_API_KEY=...
 ```
 
+Optional Redis `/ask` cache:
+
+```env
+REDIS_URL=redis://127.0.0.1:6379/0
+REDIS_SOCKET_TIMEOUT_SECONDS=1.5
+ASK_CACHE_TTL_SECONDS=3600
+ASK_CACHE_VERSION=v1
+CONVERSATION_MEMORY_TTL_SECONDS=86400
+CONVERSATION_MEMORY_MAX_TURNS=8
+CONVERSATION_MEMORY_VERSION=v1
+```
+
+`REDIS_URL` also enables short-term conversation memory.
+
+## Test Conversation Memory
+
+Pass a stable `session_id` for follow-up questions:
+
+```bash
+curl -s http://127.0.0.1:8000/ask \
+  -H 'content-type: application/json' \
+  -d '{
+    "session_id": "demo-user-001",
+    "question": "Công dân có quyền gì khi tiếp cận thông tin?",
+    "top_k": 4
+  }'
+
+curl -s http://127.0.0.1:8000/ask \
+  -H 'content-type: application/json' \
+  -d '{
+    "session_id": "demo-user-001",
+    "question": "Còn nghĩa vụ thì sao?",
+    "top_k": 4
+  }'
+```
+
+Clear the session when the user starts a new conversation:
+
+```bash
+curl -s -X DELETE http://127.0.0.1:8000/conversations/demo-user-001
+```
+
+Requests without `session_id` remain stateless and can use the Redis answer cache.
+
 ## Build Production Image
 
 The project includes a production `Dockerfile`.
@@ -95,6 +139,7 @@ podman run -d \
   -e OPENAI_API_KEY="..." \
   -e QDRANT_URL="https://qdrant.yeulaptrinh.edu.vn" \
   -e QDRANT_API_KEY="..." \
+  -e REDIS_URL="redis://host.containers.internal:6379/0" \
   -p 127.0.0.1:8000:8000 \
   be-chatbot-law-api:latest
 ```
@@ -159,6 +204,13 @@ PublishPort=127.0.0.1:8000:8000
 Environment=OPENAI_API_KEY=...
 Environment=QDRANT_URL=https://qdrant.yeulaptrinh.edu.vn
 Environment=QDRANT_API_KEY=...
+Environment=REDIS_URL=redis://host.containers.internal:6379/0
+Environment=REDIS_SOCKET_TIMEOUT_SECONDS=1.5
+Environment=ASK_CACHE_TTL_SECONDS=3600
+Environment=ASK_CACHE_VERSION=v1
+Environment=CONVERSATION_MEMORY_TTL_SECONDS=86400
+Environment=CONVERSATION_MEMORY_MAX_TURNS=8
+Environment=CONVERSATION_MEMORY_VERSION=v1
 
 [Service]
 Restart=always
@@ -190,6 +242,9 @@ sudo systemctl daemon-reload
 - Do not bake `.env` into the image.
 - The Docker image does not require a `.env` file. It only requires the environment variables to exist at runtime.
 - The production image installs core API/RAG dependencies only. Crawler-only dependencies are optional under `uv sync --extra crawler`.
+- The production image starts Uvicorn with `2` workers. Each worker keeps its own keyword index and query embedding cache.
+- Redis caching is optional. Without `REDIS_URL`, `/ask` works normally without caching.
+- Short-term conversation memory is optional. Requests with `session_id` keep recent turns in Redis; requests without it stay stateless.
 - Do not expose port `8000` publicly; bind it to `127.0.0.1`.
 - Use Caddy for HTTPS.
 - Keep Qdrant behind HTTPS and API key authentication.

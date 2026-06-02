@@ -47,6 +47,10 @@ make docker-build
 
 Performance notes and production tuning checklist are in `docs/performance.md`.
 
+Production supports an optional Redis cache for repeated `/ask` requests. See `docs/api.md` for `REDIS_URL`, TTL, and cache-version configuration.
+
+The same Redis connection supports optional short-term conversation memory when `/ask` receives a `session_id`.
+
 ## Chunking và embedding
 
 Mặc định embedding dùng `text-embedding-3-large` trong `config/embedding.yaml`.

@@ -23,6 +23,7 @@ class RAGSettings:
     temperature: float = 0.1
     max_output_tokens: int = 1200
     max_context_tokens: int = 7000
+    max_memory_tokens: int = 1200
     top_k: int = 6
     system_prompt: str = DEFAULT_SYSTEM_PROMPT
     answer_template: str = "Câu trả lời:\n...\n\nCăn cứ:\n- ...\n\nNguồn:\n[1] ..."
@@ -38,6 +39,7 @@ def load_rag_settings(path: Path) -> RAGSettings:
         temperature=float(raw.get("temperature", RAGSettings.temperature)),
         max_output_tokens=int(raw.get("max_output_tokens", RAGSettings.max_output_tokens)),
         max_context_tokens=int(raw.get("max_context_tokens", RAGSettings.max_context_tokens)),
+        max_memory_tokens=int(raw.get("max_memory_tokens", RAGSettings.max_memory_tokens)),
         top_k=int(raw.get("top_k", RAGSettings.top_k)),
         system_prompt=str(raw.get("system_prompt", RAGSettings.system_prompt)),
         answer_template=str(raw.get("answer_template", RAGSettings.answer_template)),

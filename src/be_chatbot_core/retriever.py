@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import math
 import os
 import re
@@ -10,6 +11,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from heapq import nlargest
 from pathlib import Path
+from time import perf_counter
 
 from openai import OpenAI
 from qdrant_client import QdrantClient
@@ -21,6 +23,7 @@ from .text_format import clean_text
 
 TOKEN_RE = re.compile(r"[a-z0-9]+", re.IGNORECASE)
 VIETNAMESE_D = str.maketrans({"đ": "d", "Đ": "D"})
+logger = logging.getLogger("uvicorn.error")
 
 
 @dataclass
@@ -125,10 +128,17 @@ class QdrantRetriever:
         self.keyword_index = KeywordIndex(settings.chunks_file) if settings.hybrid else None
 
     def search(self, query: str, top_k: int | None = None) -> list[SearchResult]:
+        total_started = perf_counter()
         top_k = top_k or self.settings.top_k
         candidate_k = max(self.settings.candidate_k, top_k)
-        query_vector = self._embed_query(query)
 
+        embedding_started = perf_counter()
+        cache_hits_before = self._embed_query.cache_info().hits
+        query_vector = self._embed_query(query)
+        embedding_ms = elapsed_ms(embedding_started)
+        embedding_cache_hit = self._embed_query.cache_info().hits > cache_hits_before
+
+        qdrant_started = perf_counter()
         vector_response = self.qdrant.query_points(
             collection_name=self.settings.qdrant.collection_name,
             query=list(query_vector),
@@ -136,7 +146,9 @@ class QdrantRetriever:
             with_payload=True,
             with_vectors=False,
         )
+        qdrant_ms = elapsed_ms(qdrant_started)
 
+        merge_started = perf_counter()
         merged: dict[str, SearchResult] = {}
         max_vector_score = max((point.score for point in vector_response.points), default=1.0) or 1.0
         for point in vector_response.points:
@@ -153,8 +165,11 @@ class QdrantRetriever:
                 payload=payload,
             )
 
+        keyword_ms = 0.0
         if self.keyword_index:
+            keyword_started = perf_counter()
             keyword_hits = self.keyword_index.search(query, candidate_k)
+            keyword_ms = elapsed_ms(keyword_started)
             max_keyword_score = max((score for _, score in keyword_hits), default=1.0) or 1.0
             for row, raw_score in keyword_hits:
                 chunk_id = str(row.get("chunk_id"))
@@ -179,7 +194,20 @@ class QdrantRetriever:
         ranked = sorted(merged.values(), key=lambda result: result.score, reverse=True)
         if self.settings.dedupe:
             ranked = dedupe_results(ranked)
-        return ranked[:top_k]
+        results = ranked[:top_k]
+        logger.info(
+            "event=retrieval_latency total_ms=%.2f embedding_ms=%.2f embedding_cache_hit=%s "
+            "qdrant_ms=%.2f keyword_ms=%.2f merge_ms=%.2f candidate_k=%d result_count=%d",
+            elapsed_ms(total_started),
+            embedding_ms,
+            embedding_cache_hit,
+            qdrant_ms,
+            keyword_ms,
+            max(elapsed_ms(merge_started) - keyword_ms, 0.0),
+            candidate_k,
+            len(results),
+        )
+        return results
 
     @lru_cache(maxsize=512)
     def _embed_query(self, query: str) -> tuple[float, ...]:
@@ -218,3 +246,7 @@ def dedupe_results(results: list[SearchResult]) -> list[SearchResult]:
         seen.add(key)
         deduped.append(result)
     return deduped
+
+
+def elapsed_ms(started: float) -> float:
+    return (perf_counter() - started) * 1000

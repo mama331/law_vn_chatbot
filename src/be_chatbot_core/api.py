@@ -1,20 +1,27 @@
 from __future__ import annotations
 
 import argparse
+import logging
 from dataclasses import asdict
 from functools import lru_cache
 from pathlib import Path
+from time import perf_counter
 
 import uvicorn
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from .api_settings import load_api_settings
+from .ask_cache import RedisAskCache
+from .conversation_memory import ConversationTurn, RedisConversationMemory
 from .rag import RAGAnswer, VBPLRAG
 from .rag_settings import RAGSettings, load_rag_settings
 from .retrieval_settings import load_retrieval_settings
 from .retriever import QdrantRetriever, SearchResult
+
+
+logger = logging.getLogger("uvicorn.error")
 
 
 class SearchRequest(BaseModel):
@@ -51,11 +58,22 @@ class SearchResponse(BaseModel):
 class AskRequest(BaseModel):
     question: str = Field(min_length=1)
     top_k: int | None = Field(default=None, ge=1, le=20)
+    session_id: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=128,
+        pattern=r"^[A-Za-z0-9._:-]+$",
+    )
 
 
 class AskResponse(BaseModel):
     answer: str
     sources: list[SourceResponse]
+
+
+class ConversationClearResponse(BaseModel):
+    session_id: str
+    cleared: bool
 
 
 class AppState:
@@ -64,6 +82,11 @@ class AppState:
         retrieval_settings.top_k = rag_settings.top_k
         self.retriever = QdrantRetriever(retrieval_settings)
         self.rag = VBPLRAG(rag_settings, self.retriever)
+        self.ask_cache = RedisAskCache()
+        self.conversation_memory = RedisConversationMemory()
+        self.ask_cache_namespace = (
+            f"{rag_settings.answer_model}:{retrieval_settings.qdrant.collection_name}"
+        )
 
 
 def create_app(rag_config: Path = Path("config/rag.yaml")) -> FastAPI:
@@ -80,6 +103,19 @@ def create_app(rag_config: Path = Path("config/rag.yaml")) -> FastAPI:
     @lru_cache(maxsize=1)
     def get_state() -> AppState:
         return state
+
+    @app.middleware("http")
+    async def log_request_latency(request: Request, call_next):
+        started = perf_counter()
+        response = await call_next(request)
+        logger.info(
+            "event=http_latency method=%s path=%s status=%d total_ms=%.2f",
+            request.method,
+            request.url.path,
+            response.status_code,
+            elapsed_ms(started),
+        )
+        return response
 
     @app.get("/health")
     def health() -> dict[str, str]:
@@ -102,12 +138,60 @@ def create_app(rag_config: Path = Path("config/rag.yaml")) -> FastAPI:
         request: AskRequest,
         app_state: AppState = Depends(get_state),
     ) -> AskResponse:
+        top_k = request.top_k or app_state.rag.settings.top_k
+        conversation = (
+            app_state.conversation_memory.get(request.session_id)
+            if request.session_id
+            else []
+        )
+        cache_key = None
+        if not request.session_id:
+            cache_key = app_state.ask_cache.make_key(
+                app_state.ask_cache_namespace,
+                request.question,
+                top_k,
+            )
+            cached = app_state.ask_cache.get(cache_key)
+            if cached is not None:
+                logger.info("event=ask_cache_hit")
+                return AskResponse.model_validate_json(cached)
+            logger.info("event=ask_cache_miss enabled=%s", app_state.ask_cache.enabled)
+        else:
+            logger.info(
+                "event=conversation_memory_load enabled=%s session_id=%s turn_count=%d",
+                app_state.conversation_memory.enabled,
+                request.session_id,
+                len(conversation),
+            )
+
         try:
-            answer = app_state.rag.ask(request.question, top_k=request.top_k)
+            answer = app_state.rag.ask(
+                request.question,
+                top_k=top_k,
+                conversation=conversation,
+            )
         except Exception as exc:
             raise HTTPException(status_code=502, detail=str(exc)) from exc
 
-        return answer_to_response(answer)
+        response = answer_to_response(answer)
+        if cache_key is not None:
+            app_state.ask_cache.set(cache_key, response.model_dump_json())
+        if request.session_id:
+            app_state.conversation_memory.append(
+                request.session_id,
+                ConversationTurn(question=request.question, answer=response.answer),
+            )
+        return response
+
+    @app.delete("/conversations/{session_id}", response_model=ConversationClearResponse)
+    def clear_conversation(
+        session_id: str,
+        app_state: AppState = Depends(get_state),
+    ) -> ConversationClearResponse:
+        return ConversationClearResponse(
+            session_id=session_id,
+            cleared=app_state.conversation_memory.clear(session_id),
+        )
 
     return app
 
@@ -143,6 +227,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--host", help="Override host from config.")
     parser.add_argument("--port", type=int, help="Override port from config.")
+    parser.add_argument("--workers", type=int, help="Override worker count from config.")
     parser.add_argument("--reload", action="store_true", help="Enable uvicorn reload.")
     return parser
 
@@ -154,16 +239,23 @@ def main() -> None:
         settings.host = args.host
     if args.port:
         settings.port = args.port
+    if args.workers:
+        settings.workers = args.workers
 
     uvicorn.run(
         "be_chatbot_core.api:create_app",
         host=settings.host,
         port=settings.port,
         reload=args.reload,
+        workers=settings.workers,
         factory=True,
         log_level="info",
         app_dir="src",
     )
+
+
+def elapsed_ms(started: float) -> float:
+    return (perf_counter() - started) * 1000
 
 
 if __name__ == "__main__":

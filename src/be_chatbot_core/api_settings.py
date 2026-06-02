@@ -12,6 +12,7 @@ class APISettings:
     rag_config: Path = Path("config/rag.yaml")
     host: str = "127.0.0.1"
     port: int = 8000
+    workers: int = 1
 
 
 def load_api_settings(path: Path) -> APISettings:
@@ -22,4 +23,5 @@ def load_api_settings(path: Path) -> APISettings:
         rag_config=Path(raw.get("rag_config", APISettings.rag_config)),
         host=str(raw.get("host", APISettings.host)),
         port=int(raw.get("port", APISettings.port)),
+        workers=int(raw.get("workers", APISettings.workers)),
     )
