@@ -173,3 +173,25 @@ podman run -d \
 ```
 
 The container listens on `0.0.0.0:8000` internally, but the host binding above exposes it only on localhost. Put Caddy in front of `127.0.0.1:8000` for HTTPS.
+
+## GitHub Actions Docker Hub
+
+Workflow `.github/workflows/docker-publish.yml` builds the Docker image on pull requests and pushes to Docker Hub on `main`, `master`, `v*` tags, or manual dispatch.
+
+Create these GitHub repository secrets:
+
+- `DOCKERHUB_USERNAME`: Docker Hub username.
+- `DOCKERHUB_TOKEN`: Docker Hub access token.
+
+Default image name:
+
+```text
+<DOCKERHUB_USERNAME>/be-chatbot-law-api
+```
+
+Tags pushed:
+
+- `latest` on the default branch.
+- branch name, for example `main`.
+- git tag, for example `v1.0.0`.
+- commit SHA tag, for example `sha-a1b2c3d`.
