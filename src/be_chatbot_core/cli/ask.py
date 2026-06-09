@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from ..config.rag import load_rag_settings
 from ..config.retrieval import load_retrieval_settings
 from ..rag import VBPLRAG
-from ..retriever import QdrantRetriever
+from ..retrieval import QdrantRetriever
 
 
 def build_parser() -> argparse.ArgumentParser:

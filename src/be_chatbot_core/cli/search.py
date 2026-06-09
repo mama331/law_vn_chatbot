@@ -7,7 +7,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from ..config.retrieval import load_retrieval_settings
-from ..retriever import QdrantRetriever
+from ..retrieval import QdrantRetriever
 
 
 def build_parser() -> argparse.ArgumentParser:

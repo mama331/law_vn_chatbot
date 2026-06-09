@@ -8,8 +8,8 @@ from dotenv import load_dotenv
 from ..config.langgraph import load_langgraph_settings
 from ..config.rag import load_rag_settings
 from ..config.retrieval import load_retrieval_settings
-from ..langgraph_rag import LangGraphRAG
-from ..retriever import QdrantRetriever
+from ..langgraph import LangGraphRAG
+from ..retrieval import QdrantRetriever
 
 
 def build_parser() -> argparse.ArgumentParser:

@@ -30,14 +30,19 @@ Crawler dependencies được để trong optional extra `crawler` để product
 
 ## Code structure
 
-Các entrypoint và cấu hình của pipeline chính được tách theo trách nhiệm:
+Các entrypoint, cấu hình và domain modules của pipeline chính được tách theo trách nhiệm:
 
 - `src/be_chatbot_core/api/`: FastAPI app, request/response schema, dependency container.
 - `src/be_chatbot_core/cli/`: command-line entrypoints cho crawl, embed, search, ask, eval, LangGraph.
 - `src/be_chatbot_core/config/`: YAML config loaders và dataclass settings.
-- `src/be_chatbot_core/*.py`: domain logic dùng chung như RAG, retrieval, chunking, embedding, cache, memory.
+- `src/be_chatbot_core/chunking/`: chunk Markdown pháp luật thành đơn vị embedding.
+- `src/be_chatbot_core/embedding/`: OpenAI embedding và upsert Qdrant.
+- `src/be_chatbot_core/retrieval/`: Qdrant retrieval, hybrid keyword ranking, dedupe.
+- `src/be_chatbot_core/rag/`: RAG answering service, ask cache, conversation memory.
+- `src/be_chatbot_core/langgraph/`: LangGraph workflow cho RAG orchestration.
+- `src/be_chatbot_core/infrastructure/`: client/helper hạ tầng dùng chung.
 
-Các module cũ như `ask_cli.py`, `rag_settings.py` vẫn được giữ làm compatibility wrapper để import cũ không vỡ ngay.
+Các module cũ như `ask_cli.py`, `retriever.py`, `rag_settings.py` vẫn được giữ làm compatibility wrapper để import cũ không vỡ ngay.
 
 ## Makefile quick commands
 

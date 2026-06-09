@@ -8,9 +8,9 @@ from time import perf_counter
 import tiktoken
 from openai import OpenAI
 
-from .conversation_memory import ConversationTurn
-from .config.rag import RAGSettings
-from .retriever import QdrantRetriever, SearchResult
+from ..config.rag import RAGSettings
+from ..retrieval import QdrantRetriever, SearchResult
+from .memory import ConversationTurn
 
 
 logger = logging.getLogger("uvicorn.error")

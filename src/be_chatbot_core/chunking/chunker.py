@@ -9,8 +9,8 @@ from typing import Iterable
 
 import tiktoken
 
-from .config.embedding import EmbeddingSettings
-from .text_format import clean_text
+from ..config.embedding import EmbeddingSettings
+from ..text_format import clean_text
 
 
 SOURCE_RE = re.compile(r"<!--\s*Source_URL:\s*(.*?)\s*-->")

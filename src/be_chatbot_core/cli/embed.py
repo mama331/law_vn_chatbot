@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 
 from ..chunking import LegalMarkdownChunker
 from ..config.embedding import load_embedding_settings
-from ..embedder import OpenAIEmbedder
+from ..embedding import OpenAIEmbedder
 
 
 def build_parser() -> argparse.ArgumentParser:
