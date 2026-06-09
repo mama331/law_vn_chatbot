@@ -17,6 +17,7 @@ from fastapi.responses import StreamingResponse
 from ..config.api import load_api_settings
 from ..config.rag import load_rag_settings
 from ..rag import ConversationTurn, RAGAnswer
+from ..rag.service import elapsed_ms
 from ..retrieval import SearchResult
 from .dependencies import AppContainer
 from .schemas import (
