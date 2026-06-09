@@ -96,6 +96,9 @@ class VBPLCrawler:
                     "score": False,
                     "agencyLevel": self.settings.agency_level,
                 }
+                payload.update(self.settings.api_query)
+                payload["pageNumber"] = page_number
+                payload["pageSize"] = self.settings.page_size
                 try:
                     response = self.session.post(
                         f"{self.settings.api_base_url.rstrip('/')}/qtdc/public/doc/all",
@@ -193,6 +196,10 @@ class VBPLCrawler:
         return report
 
     def _process_api_document(self, item: dict) -> bool:
+        detail = self._fetch_api_detail(item)
+        if detail:
+            item = {**item, **detail}
+
         doc_type = item.get("docType")
         if isinstance(doc_type, dict):
             doc_type = doc_type.get("name") or doc_type.get("code")
@@ -202,12 +209,12 @@ class VBPLCrawler:
 
         source_url = self._api_source_url(item)
         url_md5 = hashlib.md5(source_url.encode("utf-8")).hexdigest()
-        if self.state.contains(document_no, url_md5):
+        if self._already_saved(document_no, url_md5):
             return False
 
         title = clean_text(str(item.get("title") or document_no))
         doc_abs = clean_text(str(item.get("docAbs") or ""))
-        paragraphs = legal_text_to_paragraphs(doc_abs) or [title]
+        paragraphs = self._api_detail_paragraphs(item) or legal_text_to_paragraphs(doc_abs) or [title]
         markdown_body = paragraphs_to_markdown(title, paragraphs)
         markdown = (
             f"<!-- Source_URL: {source_url} -->\n"
@@ -227,9 +234,40 @@ class VBPLCrawler:
         )
         return True
 
+    def _fetch_api_detail(self, item: dict) -> dict | None:
+        document_id = str(item.get("id") or "").strip()
+        if not document_id:
+            return None
+
+        try:
+            response = self.session.get(
+                f"{self.settings.api_base_url.rstrip('/')}/qtdc/public/doc/{document_id}",
+                headers={"Accept": "application/json"},
+                timeout=self.settings.request_timeout,
+            )
+            response.raise_for_status()
+            data = response.json().get("data")
+        except (ValueError, requests.RequestException):
+            return None
+
+        return data if isinstance(data, dict) else None
+
+    def _api_detail_paragraphs(self, item: dict) -> list[str]:
+        content = item.get("documentContent")
+        if not isinstance(content, dict):
+            return []
+
+        html = str(content.get("content") or "")
+        if not html.strip():
+            return []
+
+        soup = BeautifulSoup(html, "lxml")
+        paragraphs = [clean_text(text) for text in soup.stripped_strings if clean_text(text)]
+        return paragraphs
+
     def _api_source_url(self, item: dict) -> str:
         document_id = str(item.get("id") or "").strip()
-        category = "trung-uong" if self.settings.agency_level == "TRUNG_UONG" else "dia-phuong"
+        category = "trung-uong" if item.get("isLw") or self.settings.agency_level == "TRUNG_UONG" else "dia-phuong"
         slug = self._slugify(str(item.get("title") or item.get("docNum") or document_id))
         if slug and document_id:
             return f"{self.settings.base_url.rstrip('/')}/van-ban/{category}/{slug}--{document_id}"
@@ -250,7 +288,7 @@ class VBPLCrawler:
         info = self._extract_document_info(url, soup)
         url_md5 = hashlib.md5(info.source_url.encode("utf-8")).hexdigest()
 
-        if self.state.contains(info.document_no, url_md5):
+        if self._already_saved(info.document_no, url_md5):
             return False
 
         paragraphs = self._extract_document_paragraphs(info)
@@ -273,6 +311,11 @@ class VBPLCrawler:
             )
         )
         return True
+
+    def _already_saved(self, document_no: str, url_md5: str) -> bool:
+        if self.settings.dedupe_by_document_no:
+            return self.state.contains(document_no, url_md5)
+        return url_md5 in self.state.url_hashes
 
     def _extract_document_paragraphs(self, info: DocumentInfo) -> list[str]:
         for attachment_url in info.attachment_urls:

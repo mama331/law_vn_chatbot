@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import uuid
 from dataclasses import asdict
 from pathlib import Path
@@ -88,11 +89,7 @@ class OpenAIEmbedder:
                 )
                 for chunk, vector in zip(batch, vectors, strict=True)
             ]
-            client.upsert(
-                collection_name=self.settings.qdrant.collection_name,
-                points=points,
-                wait=self.settings.qdrant.wait,
-            )
+            self._upsert_with_retry(client, points)
             written += len(points)
 
         return written
@@ -119,6 +116,25 @@ class OpenAIEmbedder:
         payload["embedding_model"] = self.settings.model
         payload["embedding_dimensions"] = vector_size
         return payload
+
+    def _upsert_with_retry(self, client: QdrantClient, points: list[models.PointStruct]) -> None:
+        last_error: Exception | None = None
+        for attempt in range(1, 4):
+            try:
+                client.upsert(
+                    collection_name=self.settings.qdrant.collection_name,
+                    points=points,
+                    wait=self.settings.qdrant.wait,
+                )
+                return
+            except Exception as error:
+                last_error = error
+                if attempt == 3:
+                    break
+                time.sleep(2**attempt)
+
+        if last_error:
+            raise last_error
 
     def _point_id(self, chunk: Chunk) -> str:
         return str(uuid.UUID(chunk.chunk_id))

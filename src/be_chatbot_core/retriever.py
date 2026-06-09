@@ -133,10 +133,10 @@ class QdrantRetriever:
         candidate_k = max(self.settings.candidate_k, top_k)
 
         embedding_started = perf_counter()
-        cache_hits_before = self._embed_query.cache_info().hits
-        query_vector = self._embed_query(query)
+        cache_hits_before = self.embed_query.cache_info().hits
+        query_vector = self.embed_query(query)
         embedding_ms = elapsed_ms(embedding_started)
-        embedding_cache_hit = self._embed_query.cache_info().hits > cache_hits_before
+        embedding_cache_hit = self.embed_query.cache_info().hits > cache_hits_before
 
         qdrant_started = perf_counter()
         vector_response = self.qdrant.query_points(
@@ -210,7 +210,7 @@ class QdrantRetriever:
         return results
 
     @lru_cache(maxsize=512)
-    def _embed_query(self, query: str) -> tuple[float, ...]:
+    def embed_query(self, query: str) -> tuple[float, ...]:
         request = {"model": self.settings.model, "input": query}
         if self.settings.dimensions is not None:
             request["dimensions"] = self.settings.dimensions

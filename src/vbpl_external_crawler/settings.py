@@ -19,6 +19,8 @@ class Settings:
     request_timeout: int = 30
     delay_seconds: float = 0.8
     max_pages_to_scan: int = 2500
+    dedupe_by_document_no: bool = True
+    api_query: dict[str, Any] = field(default_factory=dict)
     start_urls: list[str] = field(default_factory=lambda: ["https://vbpl.vn/TW/Pages/home.aspx"])
     user_agent: str = "be-chatbot-law-vbpl-crawler/0.1"
 
@@ -38,6 +40,10 @@ def load_settings(path: Path) -> Settings:
         request_timeout=int(raw.get("request_timeout", Settings.request_timeout)),
         delay_seconds=float(raw.get("delay_seconds", Settings.delay_seconds)),
         max_pages_to_scan=int(raw.get("max_pages_to_scan", Settings.max_pages_to_scan)),
+        dedupe_by_document_no=bool(
+            raw.get("dedupe_by_document_no", Settings.dedupe_by_document_no)
+        ),
+        api_query=dict(raw.get("api_query", {}) or {}),
         start_urls=list(raw.get("start_urls", Settings().start_urls)),
         user_agent=str(raw.get("user_agent", Settings.user_agent)),
     )

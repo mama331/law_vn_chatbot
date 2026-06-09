@@ -71,12 +71,18 @@ REDIS_URL=redis://127.0.0.1:6379/0
 REDIS_SOCKET_TIMEOUT_SECONDS=1.5
 ASK_CACHE_TTL_SECONDS=3600
 ASK_CACHE_VERSION=v1
+SEMANTIC_ASK_CACHE_ENABLED=true
+SEMANTIC_ASK_CACHE_COLLECTION=vbpl_ask_semantic_cache
+SEMANTIC_ASK_CACHE_THRESHOLD=0.85
+SEMANTIC_ASK_CACHE_TTL_SECONDS=3600
+SEMANTIC_ASK_CACHE_VERSION=v1
 CONVERSATION_MEMORY_TTL_SECONDS=86400
 CONVERSATION_MEMORY_MAX_TURNS=8
 CONVERSATION_MEMORY_VERSION=v1
 ```
 
 `REDIS_URL` also enables short-term conversation memory.
+Semantic `/ask` cache uses Qdrant to match different phrasings with similar meaning.
 
 ## Test Conversation Memory
 
@@ -107,6 +113,7 @@ curl -s -X DELETE http://127.0.0.1:8000/conversations/demo-user-001
 ```
 
 Requests without `session_id` remain stateless and can use the Redis answer cache.
+Semantic answer cache is also stateless-only. Conversation requests bypass answer caches because their context changes after each turn.
 
 ## Build Production Image
 
@@ -208,6 +215,11 @@ Environment=REDIS_URL=redis://host.containers.internal:6379/0
 Environment=REDIS_SOCKET_TIMEOUT_SECONDS=1.5
 Environment=ASK_CACHE_TTL_SECONDS=3600
 Environment=ASK_CACHE_VERSION=v1
+Environment=SEMANTIC_ASK_CACHE_ENABLED=true
+Environment=SEMANTIC_ASK_CACHE_COLLECTION=vbpl_ask_semantic_cache
+Environment=SEMANTIC_ASK_CACHE_THRESHOLD=0.85
+Environment=SEMANTIC_ASK_CACHE_TTL_SECONDS=3600
+Environment=SEMANTIC_ASK_CACHE_VERSION=v1
 Environment=CONVERSATION_MEMORY_TTL_SECONDS=86400
 Environment=CONVERSATION_MEMORY_MAX_TURNS=8
 Environment=CONVERSATION_MEMORY_VERSION=v1
@@ -244,6 +256,7 @@ sudo systemctl daemon-reload
 - The production image installs core API/RAG dependencies only. Crawler-only dependencies are optional under `uv sync --extra crawler`.
 - The production image starts Uvicorn with `2` workers. Each worker keeps its own keyword index and query embedding cache.
 - Redis caching is optional. Without `REDIS_URL`, `/ask` works normally without caching.
+- Semantic answer cache is optional and uses Qdrant. It can reuse answers for different stateless questions when embedding similarity is above `SEMANTIC_ASK_CACHE_THRESHOLD`.
 - Short-term conversation memory is optional. Requests with `session_id` keep recent turns in Redis; requests without it stay stateless.
 - Do not expose port `8000` publicly; bind it to `127.0.0.1`.
 - Use Caddy for HTTPS.

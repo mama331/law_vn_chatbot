@@ -1,0 +1,4 @@
+<!-- Source_URL: https://vbpl.vn/van-ban/trung-uong/thong-tu-so-138-2017-tt-btc-huong-dan-mot-so-khoan-chi-phi-ac-thu-oi-voi-doanh-nghiep-kinh-doanh-xo-so-quy-inh-tai-nghi-inh-so-122-2017-n-cp-ngay-13-thang-11-nam-2017-cua-chinh-phu-quy-inh-mot-so-noi-ung-ac-thu-ve-co-che-quan-ly-tai-chinh-va-anh-gia-hieu-qua-hoat-ong-oi-voi-doanh-nghiep-kinh-doanh-xo-so-so-giao-dich-chung-khoan-va-trung-tam-luu-ky-chung-khoan-viet-nam--127289 -->
+<!-- URL_MD5: 3593ac137baf3fe79637ae6ee758b7a0 -->
+
+# Thông tư số 138/2017/TT-BTC Hướng dẫn một số khoản chi phí đặc thù đối vói doanh nghiệp kinh doanh xổ số quy định tại Nghị định số 122/2017/NĐ-CP ngày 13 tháng 11 năm 2017 của Chính phủ quy định một số nội đung đặc thù về cơ chế quản lý tài chính và đánh giá hiệu quả hoạt động đối với doanh nghiệp kinh doanh xổ số; Sở Giao dịch Chứng khoán và Trung tâm Lưu ký Chứng khoán Việt Nam.

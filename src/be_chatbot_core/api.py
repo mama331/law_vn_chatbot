@@ -13,7 +13,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from .api_settings import load_api_settings
-from .ask_cache import RedisAskCache
+from .ask_cache import QdrantSemanticAskCache, RedisAskCache
 from .conversation_memory import ConversationTurn, RedisConversationMemory
 from .rag import RAGAnswer, VBPLRAG
 from .rag_settings import RAGSettings, load_rag_settings
@@ -83,6 +83,7 @@ class AppState:
         self.retriever = QdrantRetriever(retrieval_settings)
         self.rag = VBPLRAG(rag_settings, self.retriever)
         self.ask_cache = RedisAskCache()
+        self.semantic_ask_cache = QdrantSemanticAskCache(self.retriever.qdrant)
         self.conversation_memory = RedisConversationMemory()
         self.ask_cache_namespace = (
             f"{rag_settings.answer_model}:{retrieval_settings.qdrant.collection_name}"
@@ -145,6 +146,7 @@ def create_app(rag_config: Path = Path("config/rag.yaml")) -> FastAPI:
             else []
         )
         cache_key = None
+        query_vector: tuple[float, ...] | None = None
         if not request.session_id:
             cache_key = app_state.ask_cache.make_key(
                 app_state.ask_cache_namespace,
@@ -156,6 +158,28 @@ def create_app(rag_config: Path = Path("config/rag.yaml")) -> FastAPI:
                 logger.info("event=ask_cache_hit")
                 return AskResponse.model_validate_json(cached)
             logger.info("event=ask_cache_miss enabled=%s", app_state.ask_cache.enabled)
+            if app_state.semantic_ask_cache.enabled:
+                semantic_started = perf_counter()
+                query_vector = app_state.retriever.embed_query(request.question)
+                semantic_hit = app_state.semantic_ask_cache.get(
+                    app_state.ask_cache_namespace,
+                    request.question,
+                    top_k,
+                    query_vector,
+                )
+                if semantic_hit is not None:
+                    logger.info(
+                        "event=semantic_ask_cache_hit score=%.4f total_ms=%.2f cached_question=%s",
+                        semantic_hit.score,
+                        elapsed_ms(semantic_started),
+                        semantic_hit.cached_question,
+                    )
+                    app_state.ask_cache.set(cache_key, semantic_hit.response_json)
+                    return AskResponse.model_validate_json(semantic_hit.response_json)
+                logger.info(
+                    "event=semantic_ask_cache_miss enabled=True total_ms=%.2f",
+                    elapsed_ms(semantic_started),
+                )
         else:
             logger.info(
                 "event=conversation_memory_load enabled=%s session_id=%s turn_count=%d",
@@ -175,7 +199,16 @@ def create_app(rag_config: Path = Path("config/rag.yaml")) -> FastAPI:
 
         response = answer_to_response(answer)
         if cache_key is not None:
-            app_state.ask_cache.set(cache_key, response.model_dump_json())
+            response_json = response.model_dump_json()
+            app_state.ask_cache.set(cache_key, response_json)
+            if query_vector is not None:
+                app_state.semantic_ask_cache.set(
+                    app_state.ask_cache_namespace,
+                    request.question,
+                    top_k,
+                    query_vector,
+                    response_json,
+                )
         if request.session_id:
             app_state.conversation_memory.append(
                 request.session_id,

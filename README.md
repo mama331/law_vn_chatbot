@@ -49,6 +49,8 @@ Performance notes and production tuning checklist are in `docs/performance.md`.
 
 Production supports an optional Redis cache for repeated `/ask` requests. See `docs/api.md` for `REDIS_URL`, TTL, and cache-version configuration.
 
+Stateless `/ask` also supports semantic cache in Qdrant, so different phrasings with similar meaning can reuse an existing answer.
+
 The same Redis connection supports optional short-term conversation memory when `/ask` receives a `session_id`.
 
 ## Chunking và embedding

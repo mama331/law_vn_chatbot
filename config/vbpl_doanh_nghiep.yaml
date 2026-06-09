@@ -1,0 +1,36 @@
+# Crawler config for the vbpl.vn "doanh nghiệp" search set.
+base_url: "https://vbpl.vn"
+api_base_url: "https://vbpl-bientap-gateway.moj.gov.vn/api"
+
+output_dir: "data/vbpl_doanh_nghiep_md"
+state_dir: "data/state_doanh_nghiep"
+
+limit: 473
+page_size: 50
+agency_level: "ALL"
+request_timeout: 30
+delay_seconds: 0.8
+max_pages_to_scan: 2500
+dedupe_by_document_no: false
+
+api_query:
+  sortBy: "issueDate"
+  sortDirection: "desc"
+  groupVbpl: false
+  score: true
+  keyword: "doanh nghiệp"
+  docType:
+    - "11025e19-2dd6-4165-85ad-ab6241186a1a" # Luật
+    - "0d08b84c-7de7-4800-8760-2a68265e7890" # Nghị định
+    - "178c63a9-73ff-4fd4-9d91-18d690520090" # Thông tư
+  effStatus:
+    - "1419f6be-4a15-44a7-97ac-ea042770a514" # Còn hiệu lực
+  agencyLevel: "ALL"
+  optionDoc: "title"
+  matchMode: "all_words"
+
+start_urls:
+  - "https://vbpl.vn/TW/Pages/home.aspx"
+  - "https://vbpl.vn/pages/portal.aspx"
+
+user_agent: "be-chatbot-law-vbpl-crawler/0.1 (+https://vbpl.vn/)"

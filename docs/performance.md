@@ -14,6 +14,7 @@ startup -> config load -> Qdrant/OpenAI clients -> local keyword index
 - Keyword search uses an inverted token index, so each query scores only chunks that share query tokens.
 - Query embeddings are cached in-process for repeated exact queries.
 - `/ask` responses are cached in Redis when `REDIS_URL` is configured.
+- Stateless `/ask` also has an optional semantic cache in Qdrant for different phrasings with similar meaning.
 - Conversation memory stores recent turns in Redis only for `/ask` requests that send `session_id`.
 - API `top_k` overrides are request-scoped and do not mutate shared app settings.
 - Crawler dependencies are optional and not installed in the production API image.
@@ -58,6 +59,18 @@ export ASK_CACHE_VERSION=v1
 
 Increment `ASK_CACHE_VERSION` after changing the corpus or answer prompt to invalidate old cache entries.
 
+Semantic answer cache defaults:
+
+```bash
+export SEMANTIC_ASK_CACHE_ENABLED=true
+export SEMANTIC_ASK_CACHE_COLLECTION=vbpl_ask_semantic_cache
+export SEMANTIC_ASK_CACHE_THRESHOLD=0.85
+export SEMANTIC_ASK_CACHE_TTL_SECONDS=3600
+export SEMANTIC_ASK_CACHE_VERSION=v1
+```
+
+The semantic cache still embeds the incoming question, then looks for a cached answer in Qdrant. A hit skips document retrieval, context packing, and answer generation.
+
 Short-term conversation memory defaults:
 
 ```bash
@@ -66,7 +79,7 @@ export CONVERSATION_MEMORY_MAX_TURNS=8
 export CONVERSATION_MEMORY_VERSION=v1
 ```
 
-Conversation requests bypass the answer cache because their context changes after each turn.
+Conversation requests bypass answer caches because their context changes after each turn.
 
 ## Next-Level Options
 

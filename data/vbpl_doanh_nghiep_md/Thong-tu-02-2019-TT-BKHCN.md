@@ -1,0 +1,132 @@
+<!-- Source_URL: https://vbpl.vn/van-ban/trung-uong/thong-tu-so-02-2019-tt-bkhcn-ban-hanh-danh-muc-cong-nghe-ho-tro-doanh-nghiep-nghien-cuu-chuyen-giao-ung-dung-nong-nghiep-cong-nghe-cao--138456 -->
+<!-- URL_MD5: 8a595cee1f617e9ba471a6fe4c1e5138 -->
+
+# Thông tư số 02/2019/TT-BKHCN Ban hành Danh mục công nghệ hỗ trợ doanh nghiệp nghiên cứu, chuyển giao, ứng dụng nông nghiệp công nghệ cao
+
+BỘ KHOA HỌC VÀ CÔNG NGHỆ
+
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+
+Độc lập – Tự do – Hạnh phúc
+
+Số: 02/2019/TT-BKHCN
+
+Hà Nội, Ngày 03 tháng 6 năm 2019
+
+THÔNG TƯ
+
+B
+
+an hành Danh mục công nghệ hỗ trợ doanh nghiệp nghiên cứu,
+
+chuyển giao, ứng dụng nông nghiệp công nghệ cao
+
+__________________
+
+Căn cứ Nghị định s
+
+ố
+
+95/2017/NĐ-CP
+
+ngày 16 tháng 8 năm 2017 của Chính phủ quy định chức năng, nhiệm vụ, quy
+
+ề
+
+n hạn và cơ cấu tổ chức của Bộ Khoa học và Công nghệ;
+
+Căn cứ Nghị định số
+
+57/2018/NĐ-CP
+
+ngày 17 tháng 4 năm 2018 của Chính phủ về cơ chế, chính sách khuyến khích doanh nghiệp đầu tư vào nông nghiệp, nông thôn;
+
+Thực hiện Quyết định số
+
+1203/QĐ-TTg
+
+ngày 18 th
+
+á
+
+ng 9 năm 2018 của Th
+
+ủ
+
+tướng Chính phủ về ban hành kế hoạch hành động thực hiện Nghị định số
+
+57/2018/NĐ-CP
+
+ngày 17 tháng 4 năm 2018 của Chính phủ về cơ chế, ch
+
+í
+
+nh sách khuyến khích doanh nghiệp đầu tư vào nông nghiệp, nông thôn;
+
+Theo đề nghị của Vụ trưởng Vụ Khoa học và Công nghệ các ngành kinh t
+
+ế
+
+- kỹ thuật và Vụ trưởng Vụ Pháp chế;
+
+Bộ trưởng Bộ Khoa học và Công nghệ ban hành Thông tư ban hành Danh mục công nghệ hỗ trợ doanh nghiệp nghiên cứu, chuyển giao, ứng dụng nông nghiệp công nghệ cao.
+
+### Điều 1. Phạm vi điều chỉnh
+
+Thông tư này ban hành Danh mục công nghệ hỗ trợ doanh nghiệp nghiên cứu, chuyển giao, ứng dụng nông nghiệp công nghệ cao theo quy định tại Điều 9 Nghị định số
+
+57/2018/NĐ-CP
+
+ngày 17 tháng 4 năm 2018 của Chính phủ về cơ chế, chính sách khuyến khích doanh nghiệp đầu tư vào nông nghiệp, nông thôn (sau đây viết tắt là Nghị định số
+
+57/2018/NĐ-CP
+
+).
+
+### Điều 2. Đối tượng áp dụng
+
+1. Thông tư này áp dụng đối với doanh nghiệp nhận hỗ trợ là doanh nghiệp được thành lập, đăng ký, hoạt động theo quy định tại Luật doanh nghiệp và có dự án đầu tư quy định tại khoản 3, 4, 5 Điều 3 Nghị định số 57/2018/NĐ-CP.
+
+2. Các cơ quan, tổ chức, cá nhân có liên quan trong việc thực hiện chính sách ưu đãi và hỗ trợ theo quy định tại Nghị định số 57/2018/NĐ-CP.
+
+### Điều 3. Hiệu lực thi hành
+
+1. Thông tư này có hiệu lực thi hành kể từ ngày 15 tháng 7 năm 2019.
+
+2. Trong quá trình thực hiện, nếu có vướng mắc hoặc vấn đề phát sinh, tổ chức, cá nhân kịp thời phản ánh về Bộ Khoa học và Công nghệ để được hướng dẫn hoặc nghiên cứu sửa đổi, bổ sung cho phù hợp.
+
+### Điều 4. Trách nhiệm thi hành
+
+Bộ trưởng, Thủ trưởng cơ quan ngang Bộ, Thủ trưởng cơ quan thuộc Chính phủ, Chủ tịch Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương và các tổ chức, cá nhân, doanh nghiệp liên quan có trách nhiệm thi hành Thông tư này./.
+
+Nơi nhận:
+
+- Thủ tướng, các Phố Thủ tướng Chính phủ;
+
+- Các Bộ, cơ quan ngang Bộ, cơ quan thuộc Chinh phủ;
+
+- UBND tỉnh, thành phố trực thuộc Trung ương;
+
+- Văn phòng Tổng Bí thư;
+
+- Văn phòng Chủ tịch nước;
+
+- Văn phòng Quốc hội;
+
+- Tòa án nhân dân tồi cao;
+
+- Viện Kiêm sát nhân dân tổi cao;
+
+- Cục Kiểm tra văn bản QPPL (Bộ Tư pháp);
+
+- Công báo;
+
+- Lưu: VT, CNN, PC.
+
+KT. BỘ TRƯỞNG
+
+THỨ TRƯỞNG
+
+(Đã ký)
+
+Phạm Công Tạc

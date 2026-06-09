@@ -1,0 +1,23 @@
+# Embedding config for the vbpl.vn "doanh nghiệp" search set.
+input_dir: "data/vbpl_doanh_nghiep_md"
+output_dir: "data/embeddings_doanh_nghiep"
+
+model: "text-embedding-3-large"
+dimensions: null
+
+max_tokens: 900
+overlap_tokens: 120
+min_chunk_chars: 180
+batch_size: 64
+
+chunks_file: "chunks.jsonl"
+embeddings_file: "embeddings.jsonl"
+target: "qdrant"
+
+qdrant:
+  collection_name: "vbpl_law_chunks"
+  url_env: "QDRANT_URL"
+  api_key_env: "QDRANT_API_KEY"
+  distance: "Cosine"
+  recreate_collection: false
+  wait: true

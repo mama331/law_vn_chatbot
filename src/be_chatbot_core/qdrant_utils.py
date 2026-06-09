@@ -11,6 +11,7 @@ def build_qdrant_client(url: str, api_key: str | None) -> QdrantClient:
         "url": url.rstrip("/"),
         "api_key": api_key,
         "check_compatibility": False,
+        "timeout": 120,
     }
 
     # qdrant-client defaults to REST port 6333 even for https:// URLs.
