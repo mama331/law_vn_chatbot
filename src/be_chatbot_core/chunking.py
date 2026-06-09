@@ -9,7 +9,7 @@ from typing import Iterable
 
 import tiktoken
 
-from .embedding_settings import EmbeddingSettings
+from .config.embedding import EmbeddingSettings
 from .text_format import clean_text
 
 

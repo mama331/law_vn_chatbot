@@ -17,9 +17,9 @@ START
 ## Files
 
 - `config/langgraph.yaml`: graph-level config.
-- `src/be_chatbot_core/langgraph_settings.py`: config loader.
+- `src/be_chatbot_core/config/langgraph.py`: config loader.
 - `src/be_chatbot_core/langgraph_rag.py`: graph state, nodes, edges, and routing.
-- `src/be_chatbot_core/langgraph_cli.py`: CLI entrypoint.
+- `src/be_chatbot_core/cli/langgraph.py`: CLI entrypoint.
 
 ## State
 

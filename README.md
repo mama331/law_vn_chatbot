@@ -28,6 +28,17 @@ Code crawler nằm ở `src/vbpl_external_crawler`. Pipeline RAG chính nằm �
 
 Crawler dependencies được để trong optional extra `crawler` để production API không phải cài các thư viện chỉ dùng cho crawl như `beautifulsoup4`, `lxml`, `pypdf`, `python-docx`, `requests`.
 
+## Code structure
+
+Các entrypoint và cấu hình của pipeline chính được tách theo trách nhiệm:
+
+- `src/be_chatbot_core/api/`: FastAPI app, request/response schema, dependency container.
+- `src/be_chatbot_core/cli/`: command-line entrypoints cho crawl, embed, search, ask, eval, LangGraph.
+- `src/be_chatbot_core/config/`: YAML config loaders và dataclass settings.
+- `src/be_chatbot_core/*.py`: domain logic dùng chung như RAG, retrieval, chunking, embedding, cache, memory.
+
+Các module cũ như `ask_cli.py`, `rag_settings.py` vẫn được giữ làm compatibility wrapper để import cũ không vỡ ngay.
+
 ## Makefile quick commands
 
 Các lệnh hay dùng đã được gom vào `Makefile`:

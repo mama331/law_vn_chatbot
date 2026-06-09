@@ -2,13 +2,14 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
+from collections.abc import Iterator
 from time import perf_counter
 
 import tiktoken
 from openai import OpenAI
 
 from .conversation_memory import ConversationTurn
-from .rag_settings import RAGSettings
+from .config.rag import RAGSettings
 from .retriever import QdrantRetriever, SearchResult
 
 
@@ -32,6 +33,15 @@ class RAGAnswer:
     sources: list[Source]
 
 
+@dataclass
+class PreparedRAGAnswer:
+    prompt: str
+    sources: list[Source]
+    started: float
+    retrieval_ms: float
+    context_ms: float
+
+
 class VBPLRAG:
     def __init__(self, settings: RAGSettings, retriever: QdrantRetriever) -> None:
         self.settings = settings
@@ -45,6 +55,33 @@ class VBPLRAG:
         top_k: int | None = None,
         conversation: list[ConversationTurn] | None = None,
     ) -> RAGAnswer:
+        prepared = self.prepare_answer(question, top_k=top_k, conversation=conversation)
+        answer_started = perf_counter()
+        response = self.client.responses.create(
+            model=self.settings.answer_model,
+            instructions=self.settings.system_prompt,
+            input=prepared.prompt,
+            temperature=self.settings.temperature,
+            max_output_tokens=self.settings.max_output_tokens,
+        )
+        answer_ms = elapsed_ms(answer_started)
+        logger.info(
+            "event=rag_latency total_ms=%.2f retrieval_ms=%.2f context_ms=%.2f "
+            "answer_ms=%.2f source_count=%d",
+            elapsed_ms(prepared.started),
+            prepared.retrieval_ms,
+            prepared.context_ms,
+            answer_ms,
+            len(prepared.sources),
+        )
+        return RAGAnswer(answer=response.output_text.strip(), sources=prepared.sources)
+
+    def prepare_answer(
+        self,
+        question: str,
+        top_k: int | None = None,
+        conversation: list[ConversationTurn] | None = None,
+    ) -> PreparedRAGAnswer:
         total_started = perf_counter()
         retrieval_started = perf_counter()
         retrieval_query = self._build_retrieval_query(question, conversation or [])
@@ -56,25 +93,38 @@ class VBPLRAG:
         prompt = self._build_prompt(question, context, conversation=conversation)
         context_ms = elapsed_ms(context_started)
 
+        return PreparedRAGAnswer(
+            prompt=prompt,
+            sources=sources,
+            started=total_started,
+            retrieval_ms=retrieval_ms,
+            context_ms=context_ms,
+        )
+
+    def stream_prepared_answer(self, prepared: PreparedRAGAnswer) -> Iterator[str]:
         answer_started = perf_counter()
-        response = self.client.responses.create(
+        with self.client.responses.stream(
             model=self.settings.answer_model,
             instructions=self.settings.system_prompt,
-            input=prompt,
+            input=prepared.prompt,
             temperature=self.settings.temperature,
             max_output_tokens=self.settings.max_output_tokens,
-        )
-        answer_ms = elapsed_ms(answer_started)
+        ) as stream:
+            for event in stream:
+                if getattr(event, "type", "") == "response.output_text.delta":
+                    delta = str(getattr(event, "delta", ""))
+                    if delta:
+                        yield delta
+
         logger.info(
-            "event=rag_latency total_ms=%.2f retrieval_ms=%.2f context_ms=%.2f "
+            "event=rag_stream_latency total_ms=%.2f retrieval_ms=%.2f context_ms=%.2f "
             "answer_ms=%.2f source_count=%d",
-            elapsed_ms(total_started),
-            retrieval_ms,
-            context_ms,
-            answer_ms,
-            len(sources),
+            elapsed_ms(prepared.started),
+            prepared.retrieval_ms,
+            prepared.context_ms,
+            elapsed_ms(answer_started),
+            len(prepared.sources),
         )
-        return RAGAnswer(answer=response.output_text.strip(), sources=sources)
 
     def _build_retrieval_query(
         self,

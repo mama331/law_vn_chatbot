@@ -26,13 +26,13 @@ crawler = [
 ]
 
 [project.scripts]
-vbpl-crawl = "vbpl_external_crawler.cli:main"
-vbpl-embed = "be_chatbot_core.embed_cli:main"
-vbpl-eval-retrieval = "be_chatbot_core.eval_retrieval_cli:main"
-vbpl-ask = "be_chatbot_core.ask_cli:main"
-vbpl-ask-graph = "be_chatbot_core.langgraph_cli:main"
-vbpl-api = "be_chatbot_core.api:main"
-vbpl-search = "be_chatbot_core.search_cli:main"
+vbpl-crawl = "be_chatbot_core.cli.crawl:main"
+vbpl-embed = "be_chatbot_core.cli.embed:main"
+vbpl-eval-retrieval = "be_chatbot_core.cli.eval_retrieval:main"
+vbpl-ask = "be_chatbot_core.cli.ask:main"
+vbpl-ask-graph = "be_chatbot_core.cli.langgraph:main"
+vbpl-api = "be_chatbot_core.api.app:main"
+vbpl-search = "be_chatbot_core.cli.search:main"
 
 [build-system]
 requires = ["hatchling"]

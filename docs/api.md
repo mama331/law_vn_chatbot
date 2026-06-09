@@ -54,6 +54,65 @@ curl -s http://127.0.0.1:8000/ask \
 
 This endpoint returns an answer and cited sources.
 
+## Test Ask Streaming
+
+`/ask/stream` accepts the same JSON body as `/ask` and returns Server-Sent Events.
+Use `fetch()` from the frontend because native `EventSource` does not support POST bodies.
+
+```bash
+curl -N http://127.0.0.1:8000/ask/stream \
+  -H 'content-type: application/json' \
+  -d '{
+    "question": "Quyền và nghĩa vụ của công dân trong việc tiếp cận thông tin gồm những gì?",
+    "top_k": 4
+  }'
+```
+
+Event types:
+
+```text
+status   {"message":"Đang tìm nguồn phù hợp..."}
+sources  {"sources":[...]}
+delta    {"text":"..."}
+done     {"answer":"...","sources":[...]}
+error    {"message":"..."}
+```
+
+Minimal frontend parser:
+
+```js
+const response = await fetch("/ask/stream", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ question, top_k: 4, session_id }),
+});
+
+const reader = response.body.getReader();
+const decoder = new TextDecoder();
+let buffer = "";
+
+while (true) {
+  const { value, done } = await reader.read();
+  if (done) break;
+
+  buffer += decoder.decode(value, { stream: true });
+  const events = buffer.split("\n\n");
+  buffer = events.pop() || "";
+
+  for (const raw of events) {
+    const event = raw.match(/^event: (.+)$/m)?.[1];
+    const dataText = raw.match(/^data: (.+)$/m)?.[1];
+    if (!event || !dataText) continue;
+
+    const data = JSON.parse(dataText);
+    if (event === "sources") setSources(data.sources);
+    if (event === "delta") appendAnswer(data.text);
+    if (event === "done") finalizeAnswer(data.answer, data.sources);
+    if (event === "error") showError(data.message);
+  }
+}
+```
+
 ## Required Environment
 
 The API reads `.env` in local development. Required values:

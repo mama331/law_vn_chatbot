@@ -5,9 +5,9 @@ from typing import Literal, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from .langgraph_settings import LangGraphSettings
+from .config.langgraph import LangGraphSettings
 from .rag import RAGAnswer, Source, VBPLRAG
-from .rag_settings import RAGSettings
+from .config.rag import RAGSettings
 from .retriever import QdrantRetriever, SearchResult
 
 

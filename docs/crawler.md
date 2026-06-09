@@ -39,7 +39,7 @@ uv run --extra crawler vbpl-crawl --config config/vbpl.yaml
 `pyproject.toml` points the command to:
 
 ```text
-vbpl_external_crawler.cli:main
+be_chatbot_core.cli.crawl:main
 ```
 
 Crawler dependencies are optional. Install them only when crawling:

@@ -14,7 +14,7 @@ from qdrant_client.http import models
 from tqdm import tqdm
 
 from .chunking import Chunk
-from .embedding_settings import EmbeddingSettings
+from .config.embedding import EmbeddingSettings
 from .qdrant_utils import build_qdrant_client
 
 

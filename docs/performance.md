@@ -36,7 +36,7 @@ The startup cost is acceptable for a long-running API because it removes repeate
 Recommended API process:
 
 ```bash
-uvicorn be_chatbot_core.api:create_app \
+uvicorn be_chatbot_core.api.app:create_app \
   --factory \
   --host 0.0.0.0 \
   --port 8000 \

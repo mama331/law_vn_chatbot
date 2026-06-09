@@ -17,7 +17,7 @@ from openai import OpenAI
 from qdrant_client import QdrantClient
 
 from .qdrant_utils import build_qdrant_client
-from .retrieval_settings import RetrievalSettings
+from .config.retrieval import RetrievalSettings
 from .text_format import clean_text
 
 
