@@ -44,6 +44,15 @@ Các entrypoint, cấu hình và domain modules của pipeline chính được t
 
 Các module cũ như `ask_cli.py`, `retriever.py`, `rag_settings.py` vẫn được giữ làm compatibility wrapper để import cũ không vỡ ngay.
 
+## Service split
+
+Repo hiện được tách theo 2 deployable units:
+
+- `serving-service`: FastAPI + RAG + retrieval runtime, build bằng `Dockerfile`.
+- `ingestion-worker`: crawl + chunk + embed + upsert Qdrant, build bằng `Dockerfile.ingestion`.
+
+Xem chi tiết ở `docs/services.md`.
+
 ## Makefile quick commands
 
 Các lệnh hay dùng đã được gom vào `Makefile`:
@@ -58,7 +67,10 @@ make embed-dry-run
 make embed
 make sync-crawler
 make crawl
+make ingest-dry-run
+make ingest
 make docker-build
+make docker-build-ingestion
 ```
 
 Performance notes and production tuning checklist are in `docs/performance.md`.
