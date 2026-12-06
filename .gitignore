@@ -1,8 +1,17 @@
 __pycache__/
 *.py[cod]
 .venv/
+.pytest_cache/
+tmp/
+output/pdf/*.log
+output/pdf/*.aux
 data/state/
 data/vbpl_md/
 data/embeddings/
 .env
 .DS_Store
+output/bao-cao-do-an/
+output/docs/
+output/pdf/
+output/screenshots/
+output/figures/
