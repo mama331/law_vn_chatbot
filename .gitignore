@@ -11,7 +11,10 @@ data/embeddings/
 .env
 .DS_Store
 output/bao-cao-do-an/
-output/docs/
-output/pdf/
 output/screenshots/
-output/figures/
+output/output/
+output/figures
+output/docs
+docs/*.tex
+docs/*/*.tex
+.idea

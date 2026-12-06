@@ -1,0 +1,135 @@
+x-corpus-env: &corpus-env
+  DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://chatbot_app:chatbot_local@postgres/chatbot_app}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  QDRANT_URL: http://qdrant:6333
+  QDRANT_API_KEY: ""
+  REDIS_URL: redis://redis:6379/0
+  MINIO_ENDPOINT: minio:9000
+  MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-law-local}
+  MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-law-local-password}
+  MINIO_BUCKET: law-corpus
+  MINIO_SECURE: "false"
+
+x-airflow: &airflow
+  build:
+    context: .
+    dockerfile: deploy/Dockerfile.airflow
+  image: be-chatbot-law-airflow:local
+  environment:
+    <<: *corpus-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__PARALLELISM: "4"
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: ${AIRFLOW_DATABASE_URL:-postgresql+psycopg2://airflow:airflow_local@postgres/airflow}
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-api:8080/execution/
+    AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: local:admin
+    AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/logs/ui-passwords.json
+    AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_JWT_SECRET:-local-airflow-jwt-secret-change-on-your-machine}
+    AIRFLOW__API__SECRET_KEY: ${AIRFLOW_API_SECRET:-local-airflow-api-secret-change-on-your-machine}
+    AIRFLOW_UI_PASSWORD: ${AIRFLOW_UI_PASSWORD:-airflow-local}
+    VBPL_SEED_DIR: /workspace/data
+  volumes:
+    - airflow-logs:/opt/airflow/logs
+    - ./data/vbpl_doanh_nghiep_md:/workspace/data/vbpl_doanh_nghiep_md:ro
+    - ./data/state_doanh_nghiep:/workspace/data/state_doanh_nghiep:ro
+
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.postgres
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres_local}
+      CHATBOT_DB_PASSWORD: ${CHATBOT_DB_PASSWORD:-chatbot_local}
+      AIRFLOW_DB_PASSWORD: ${AIRFLOW_DB_PASSWORD:-airflow_local}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports: ["127.0.0.1:5433:5432"]
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.minio
+    command: [server, /data, --console-address, ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-law-local}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-law-local-password}
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
+    volumes: [minio-data:/data]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:9000/minio/health/ready]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  qdrant:
+    image: qdrant/qdrant:v1.16.3
+    volumes: [qdrant-data:/qdrant/storage]
+
+  redis:
+    image: redis:7.4-alpine
+
+  app-init:
+    image: be-chatbot-law-api:local
+    build: .
+    environment: *corpus-env
+    command: [sh, -ec, 'alembic upgrade head && vbpl-corpus init_storage']
+    depends_on:
+      postgres: { condition: service_healthy }
+      minio: { condition: service_healthy }
+
+  api:
+    image: be-chatbot-law-api:local
+    build: .
+    environment: *corpus-env
+    depends_on:
+      app-init: { condition: service_completed_successfully }
+      qdrant: { condition: service_started }
+      redis: { condition: service_started }
+    ports: ["127.0.0.1:8000:8000"]
+
+  airflow-init:
+    <<: *airflow
+    command:
+      - bash
+      - -ec
+      - |
+        airflow db migrate
+        python -c 'import json, os, pathlib; os.umask(0o077); pathlib.Path(os.environ["AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE"]).write_text(json.dumps({"local": os.environ["AIRFLOW_UI_PASSWORD"]}))'
+    depends_on:
+      app-init: { condition: service_completed_successfully }
+
+  airflow-api:
+    <<: *airflow
+    command: [api-server]
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      airflow-init: { condition: service_completed_successfully }
+    healthcheck:
+      test: [CMD, curl, -f, http://localhost:8080/api/v2/monitor/health]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  airflow-scheduler:
+    <<: *airflow
+    command: [scheduler]
+    depends_on:
+      airflow-api: { condition: service_healthy }
+
+  airflow-dag-processor:
+    <<: *airflow
+    command: [dag-processor]
+    depends_on:
+      airflow-api: { condition: service_healthy }
+
+volumes:
+  postgres-data:
+  qdrant-data:
+  minio-data:
+  airflow-logs:

@@ -1,0 +1,50 @@
+ Container be-chatbot-law-qdrant-1 Running 
+ Container be-chatbot-law-postgres-1 Running 
+ Container be-chatbot-law-redis-1 Running 
+ Container be-chatbot-law-airflow-api-1 Running 
+ Container be-chatbot-law-minio-1 Running 
+ Container be-chatbot-law-minio-1 Waiting 
+ Container be-chatbot-law-postgres-1 Waiting 
+ Container be-chatbot-law-postgres-1 Healthy 
+ Container be-chatbot-law-minio-1 Healthy 
+ Container be-chatbot-law-app-init-1 Starting 
+ Container be-chatbot-law-app-init-1 Started 
+ Container be-chatbot-law-app-init-1 Waiting 
+ Container be-chatbot-law-app-init-1 Exited 
+ Container be-chatbot-law-airflow-init-1 Starting 
+ Container be-chatbot-law-airflow-init-1 Started 
+ Container be-chatbot-law-airflow-init-1 Waiting 
+ Container be-chatbot-law-airflow-init-1 Exited 
+ Container be-chatbot-law-airflow-api-1 Waiting 
+ Container be-chatbot-law-airflow-api-1 Healthy 
+ Container be-chatbot-law-integration-tests-run-7060245cdbfc Creating 
+ Container be-chatbot-law-integration-tests-run-7060245cdbfc Created 
+warning: `VIRTUAL_ENV=/home/airflow/.local` does not match the project environment path `/tmp/test-venv` and will be ignored; use `--active` to target the active environment instead
+Using CPython 3.12.13 interpreter at: /usr/python/bin/python3
+Creating virtual environment at: /tmp/test-venv
+   Building be-chatbot-law @ file:///opt/airflow/law
+Downloading grpcio (6.5MiB)
+Downloading pycryptodome (3.3MiB)
+Downloading uvloop (4.2MiB)
+Downloading zstandard (5.3MiB)
+Downloading tiktoken (1.1MiB)
+Downloading sqlalchemy (4.5MiB)
+Downloading pydantic-core (2.0MiB)
+Downloading numpy (15.9MiB)
+Downloading openai (1.3MiB)
+Downloading pygments (1.2MiB)
+Downloading lxml (5.0MiB)
+ Downloaded tiktoken
+ Downloaded pygments
+ Downloaded openai
+ Downloaded pydantic-core
+ Downloaded pycryptodome
+ Downloaded uvloop
+      Built be-chatbot-law @ file:///opt/airflow/law
+ Downloaded sqlalchemy
+ Downloaded lxml
+ Downloaded zstandard
+ Downloaded grpcio
+ Downloaded numpy
+Installed 79 packages in 273ms
+{"mode": "live_bounded_probe", "started_at": "2026-11-26T17:52:30.090280+00:00", "scope": "one listing request and at most one detail; no corpus publish", "openai_called": false, "published": false, "artifact_prefix": "probes/crawler/5c29183fd6944cb6bea3e8415162fe17", "listing_http_status": 200, "listing_total": 474, "detail_http_status": 200, "status": "success", "source_key": "vbpl-75525bc0-d760-11f1-897a-dfb3522e47fe", "source_url": "https://vbpl.vn/van-ban/trung-uong/nghi-inh-so-398-2026-n-cp-quy-inh-chi-tiet-nghi-quyet-so-43-2026-qh16-ve-giam-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-oi-voi-ca-nhan-va-doanh-nghiep--75525bc0-d760-11f1-897a-dfb3522e47fe", "document_no": "Nghị định 398/2026/NĐ-CP", "has_full_text": true, "artifact_count": 4, "artifact_checksums": {"probes/crawler/5c29183fd6944cb6bea3e8415162fe17/raw/vbpl-75525bc0-d760-11f1-897a-dfb3522e47fe/listing.json": "3b8312f8eb57f802952df09d2075b89b9062dedba197a507fbdd045b7b008dcc", "probes/crawler/5c29183fd6944cb6bea3e8415162fe17/raw/vbpl-75525bc0-d760-11f1-897a-dfb3522e47fe/detail.json": "a2a1eaf3a4914b6ce03772c897d22c76007488d380720e7524ecc8a64701635a", "probes/crawler/5c29183fd6944cb6bea3e8415162fe17/normalized/vbpl-75525bc0-d760-11f1-897a-dfb3522e47fe.md": "d7562ace7d9023975421a2fc22a7a9d563f6918079e871a64e4d865afde3af7f", "probes/crawler/5c29183fd6944cb6bea3e8415162fe17/chunks/chunks.jsonl": "5f385fd56da37c67437355b0f221eb90514a37d30cfabd314655a0017e2afb0b"}, "normalized_bytes": 24533, "checksums_verified": true, "chunk_count": 15, "chunk_token_max": 896, "embedding_performed": false, "elapsed_seconds": 3.379}

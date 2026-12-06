@@ -1,0 +1,181 @@
+ Image be-chatbot-law-airflow:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.02kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile.airflow
+#2 transferring dockerfile: 630B done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#3 DONE 2.4s
+
+#4 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#4 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/apache/airflow:3.2.2-python3.12
+#5 ...
+
+#6 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.10
+#6 DONE 1.0s
+
+#5 [internal] load metadata for docker.io/apache/airflow:3.2.2-python3.12
+#5 DONE 1.2s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 127B done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 25.67kB 0.0s done
+#8 DONE 0.0s
+
+#9 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f
+#9 resolve ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f 0.1s done
+#9 DONE 0.1s
+
+#10 [stage-1 1/8] FROM docker.io/apache/airflow:3.2.2-python3.12@sha256:bbe58e3204d550ab98dbf738a42c0e6663c455357ecd0e2d1440ef9cb6a75f00
+#10 resolve docker.io/apache/airflow:3.2.2-python3.12@sha256:bbe58e3204d550ab98dbf738a42c0e6663c455357ecd0e2d1440ef9cb6a75f00
+#10 resolve docker.io/apache/airflow:3.2.2-python3.12@sha256:bbe58e3204d550ab98dbf738a42c0e6663c455357ecd0e2d1440ef9cb6a75f00 0.1s done
+#10 DONE 0.1s
+
+#11 [stage-1 2/8] COPY --from=uv /uv /usr/local/bin/uv
+#11 CACHED
+
+#12 [stage-1 3/8] WORKDIR /opt/airflow/law
+#12 CACHED
+
+#13 [stage-1 4/8] COPY --chown=airflow:root pyproject.toml uv.lock ./
+#13 CACHED
+
+#14 [stage-1 5/8] COPY --chown=airflow:root src ./src
+#14 DONE 0.1s
+
+#15 [stage-1 6/8] COPY --chown=airflow:root config ./config
+#15 DONE 0.1s
+
+#16 [stage-1 7/8] RUN uv sync --frozen --no-dev --no-editable --extra crawler
+#16 0.218 warning: `VIRTUAL_ENV=/home/airflow/.local` does not match the project environment path `/opt/airflow/law-venv` and will be ignored; use `--active` to target the active environment instead
+#16 0.365 Using CPython 3.12.13 interpreter at: /usr/python/bin/python3
+#16 0.365 Creating virtual environment at: /opt/airflow/law-venv
+#16 0.390    Building be-chatbot-law @ file:///opt/airflow/law
+#16 0.665 Downloading uvloop (4.2MiB)
+#16 0.665 Downloading pydantic-core (2.0MiB)
+#16 0.668 Downloading pycryptodome (3.3MiB)
+#16 0.668 Downloading sqlalchemy (4.5MiB)
+#16 0.672 Downloading grpcio (6.5MiB)
+#16 0.675 Downloading zstandard (5.3MiB)
+#16 0.677 Downloading lxml (5.0MiB)
+#16 0.681 Downloading tiktoken (1.1MiB)
+#16 0.682 Downloading numpy (15.9MiB)
+#16 0.682 Downloading openai (1.3MiB)
+#16 2.193  Downloaded tiktoken
+#16 2.338  Downloaded openai
+#16 2.720  Downloaded pydantic-core
+#16 3.038       Built be-chatbot-law @ file:///opt/airflow/law
+#16 3.245  Downloaded pycryptodome
+#16 3.622  Downloaded uvloop
+#16 3.748  Downloaded sqlalchemy
+#16 3.900  Downloaded lxml
+#16 4.030  Downloaded zstandard
+#16 4.116  Downloaded grpcio
+#16 4.760  Downloaded numpy
+#16 4.760 Prepared 75 packages in 4.38s
+#16 5.500 Installed 75 packages in 739ms
+#16 5.500  + alembic==1.20.1
+#16 5.500  + annotated-doc==0.0.4
+#16 5.500  + annotated-types==0.7.0
+#16 5.500  + anyio==4.13.0
+#16 5.500  + argon2-cffi==25.1.0
+#16 5.500  + argon2-cffi-bindings==26.2.0
+#16 5.500  + be-chatbot-law==0.1.0 (from file:///opt/airflow/law)
+#16 5.500  + beautifulsoup4==4.14.3
+#16 5.500  + certifi==2026.5.20
+#16 5.500  + cffi==2.1.1
+#16 5.500  + charset-normalizer==3.4.7
+#16 5.500  + click==8.4.1
+#16 5.500  + distro==1.9.0
+#16 5.500  + fastapi==0.136.3
+#16 5.500  + grpcio==1.80.0
+#16 5.500  + h11==0.16.0
+#16 5.500  + h2==4.3.0
+#16 5.500  + hpack==4.1.0
+#16 5.500  + httpcore==1.0.9
+#16 5.500  + httptools==0.8.0
+#16 5.500  + httpx==0.28.1
+#16 5.500  + hyperframe==6.1.0
+#16 5.500  + idna==3.16
+#16 5.500  + jiter==0.15.0
+#16 5.500  + jsonpatch==1.33
+#16 5.500  + jsonpointer==3.1.1
+#16 5.500  + langchain-core==1.4.0
+#16 5.500  + langchain-protocol==0.0.15
+#16 5.500  + langgraph==1.2.2
+#16 5.500  + langgraph-checkpoint==4.1.1
+#16 5.500  + langgraph-prebuilt==1.1.0
+#16 5.500  + langgraph-sdk==0.3.15
+#16 5.500  + langsmith==0.8.6
+#16 5.500  + lxml==6.1.1
+#16 5.500  + mako==1.4.3
+#16 5.500  + markupsafe==3.0.4
+#16 5.500  + minio==7.2.20
+#16 5.500  + numpy==2.4.6
+#16 5.500  + openai==2.38.0
+#16 5.500  + orjson==3.11.9
+#16 5.500  + ormsgpack==1.12.2
+#16 5.500  + packaging==26.2
+#16 5.500  + portalocker==3.2.0
+#16 5.500  + protobuf==7.35.0
+#16 5.500  + psycopg==3.3.9
+#16 5.500  + pycparser==3.12
+#16 5.500  + pycryptodome==4.6.0
+#16 5.500  + pydantic==2.13.4
+#16 5.501  + pydantic-core==2.46.4
+#16 5.501  + pypdf==6.12.1
+#16 5.501  + python-docx==1.2.0
+#16 5.501  + python-dotenv==1.2.2
+#16 5.501  + pyyaml==6.0.3
+#16 5.501  + qdrant-client==1.18.0
+#16 5.501  + redis==8.0.0
+#16 5.501  + regex==2026.5.9
+#16 5.501  + requests==2.34.2
+#16 5.501  + requests-toolbelt==1.0.0
+#16 5.501  + sniffio==1.3.1
+#16 5.501  + soupsieve==2.8.4
+#16 5.501  + sqlalchemy==2.1.9
+#16 5.501  + starlette==1.1.0
+#16 5.501  + tenacity==9.1.4
+#16 5.501  + tiktoken==0.13.0
+#16 5.501  + tqdm==4.67.3
+#16 5.501  + typing-extensions==4.15.0
+#16 5.501  + typing-inspection==0.4.2
+#16 5.501  + urllib3==2.7.0
+#16 5.501  + uuid-utils==0.16.0
+#16 5.501  + uvicorn==0.48.0
+#16 5.501  + uvloop==0.22.1
+#16 5.501  + watchfiles==1.2.0
+#16 5.501  + websockets==16.0
+#16 5.501  + xxhash==3.7.0
+#16 5.501  + zstandard==0.25.0
+#16 DONE 5.7s
+
+#17 [stage-1 8/8] COPY --chown=airflow:root dags /opt/airflow/dags
+#17 DONE 0.2s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 8.3s done
+#18 exporting manifest sha256:b005da60150f7b8dffa76dda04870762bbebfbdcec05e39bcc6360b9063f4d21 0.0s done
+#18 exporting config sha256:b26bd122190d7e22d232d16a3ad6acbbd78c38db7a4cfc2ba83fcdd1ece3ce0b 0.0s done
+#18 exporting attestation manifest sha256:4195c0f11e2f58eb8e8710fe691c709430d572a1e646d4de1e38c364c4e5f700 0.0s done
+#18 exporting manifest list sha256:e37f0170fba2eedcb97521cf09cf8252bc243df9231be540442f1a9df025c470 0.0s done
+#18 naming to docker.io/library/be-chatbot-law-airflow:local
+#18 naming to docker.io/library/be-chatbot-law-airflow:local done
+#18 unpacking to docker.io/library/be-chatbot-law-airflow:local
+#18 unpacking to docker.io/library/be-chatbot-law-airflow:local 3.6s done
+#18 DONE 12.1s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.0s
+ Image be-chatbot-law-airflow:local Built 

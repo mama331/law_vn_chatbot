@@ -1,0 +1,25 @@
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+warning: accessing absolute path `C:/Windows/fonts\timesi.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\timesbd.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\times.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\timesbi.ttf`; build may not be reproducible in other environments
+warning: lineno.sty:296: Invalid UTF-8 byte or sequence at line 296 replaced by U+FFFD.
+warning: bao-cao-thuc-hanh.tex:68: Underfull \hbox (badness 10000) in paragraph at lines 67--68
+warning: sections/local-ai-results.tex:90: Underfull \hbox (badness 10000) in paragraph at lines 89--90
+warning: bao-cao-thuc-hanh.tex:417: Underfull \hbox (badness 5091) in paragraph at lines 416--417
+note: Rerunning TeX because "bao-cao-thuc-hanh.lot" changed ...
+warning: lineno.sty:296: Invalid UTF-8 byte or sequence at line 296 replaced by U+FFFD.
+warning: bao-cao-thuc-hanh.tex:68: Underfull \hbox (badness 10000) in paragraph at lines 67--68
+warning: sections/local-ai-results.tex:90: Underfull \hbox (badness 10000) in paragraph at lines 89--90
+warning: bao-cao-thuc-hanh.tex:417: Underfull \hbox (badness 5091) in paragraph at lines 416--417
+note: Rerunning TeX because "bao-cao-thuc-hanh.aux" changed ...
+warning: lineno.sty:296: Invalid UTF-8 byte or sequence at line 296 replaced by U+FFFD.
+warning: bao-cao-thuc-hanh.tex:68: Underfull \hbox (badness 10000) in paragraph at lines 67--68
+warning: sections/local-ai-results.tex:90: Underfull \hbox (badness 10000) in paragraph at lines 89--90
+warning: bao-cao-thuc-hanh.tex:417: Underfull \hbox (badness 5091) in paragraph at lines 416--417
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `output/pdf\bao-cao-thuc-hanh.log` (42.9267578125 KiB)
+note: Writing `output/pdf\bao-cao-thuc-hanh.pdf` (858.009765625 KiB)
+note: Skipped writing 5 intermediate files (use --keep-intermediates to keep them)

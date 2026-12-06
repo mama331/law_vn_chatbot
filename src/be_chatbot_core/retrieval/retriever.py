@@ -121,7 +121,7 @@ class QdrantRetriever:
         self.settings = settings
         self.openai = OpenAI()
         qdrant_url = os.environ.get(settings.qdrant.url_env)
-        qdrant_api_key = os.environ.get(settings.qdrant.api_key_env)
+        qdrant_api_key = os.environ.get(settings.qdrant.api_key_env) or None
         if not qdrant_url:
             raise RuntimeError(f"Missing {settings.qdrant.url_env} in environment.")
         self.qdrant = build_qdrant_client(qdrant_url, qdrant_api_key)

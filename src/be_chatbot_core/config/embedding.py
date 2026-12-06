@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -42,8 +44,8 @@ def load_embedding_settings(path: Path) -> EmbeddingSettings:
     return EmbeddingSettings(
         input_dir=Path(raw.get("input_dir", EmbeddingSettings.input_dir)),
         output_dir=Path(raw.get("output_dir", EmbeddingSettings.output_dir)),
-        model=str(raw.get("model", EmbeddingSettings.model)),
-        dimensions=int(dimensions) if dimensions is not None else None,
+        model=os.environ.get("AI_EMBEDDING_MODEL") or str(raw.get("model", EmbeddingSettings.model)),
+        dimensions=int(os.environ.get("AI_EMBEDDING_DIMENSIONS") or dimensions) if (os.environ.get("AI_EMBEDDING_DIMENSIONS") or dimensions) else None,
         max_tokens=int(raw.get("max_tokens", EmbeddingSettings.max_tokens)),
         overlap_tokens=int(raw.get("overlap_tokens", EmbeddingSettings.overlap_tokens)),
         min_chunk_chars=int(raw.get("min_chunk_chars", EmbeddingSettings.min_chunk_chars)),

@@ -1,0 +1,370 @@
+ Image be-chatbot-law-airflow:local Building 
+ Image be-chatbot-law-api:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.49kB done
+#1 DONE 0.0s
+
+#2 [airflow-scheduler internal] load build definition from Dockerfile.airflow
+#2 transferring dockerfile: 630B done
+#2 DONE 0.0s
+
+#3 [api internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.07kB done
+#3 DONE 0.0s
+
+#4 [api] resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#4 DONE 1.0s
+
+#5 [airflow-scheduler] docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#5 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#5 CACHED
+
+#6 [airflow-scheduler internal] load metadata for docker.io/apache/airflow:3.2.2-python3.12
+#6 ...
+
+#7 [airflow-scheduler internal] load metadata for ghcr.io/astral-sh/uv:0.13.10
+#7 DONE 0.9s
+
+#8 [api internal] load metadata for ghcr.io/astral-sh/uv:0.8.24
+#8 DONE 0.9s
+
+#9 [api internal] load metadata for docker.io/library/python:3.14-alpine
+#9 DONE 1.0s
+
+#6 [airflow-scheduler internal] load metadata for docker.io/apache/airflow:3.2.2-python3.12
+#6 DONE 1.0s
+
+#10 [api internal] load .dockerignore
+#10 transferring context: 127B done
+#10 DONE 0.0s
+
+#11 [airflow-scheduler internal] load .dockerignore
+#11 transferring context: 127B done
+#11 DONE 0.0s
+
+#12 [api internal] load build context
+#12 transferring context: 22.16kB 0.0s done
+#12 DONE 0.1s
+
+#13 [airflow-scheduler internal] load build context
+#13 transferring context: 22.04kB 0.0s done
+#13 DONE 0.1s
+
+#14 [api builder 1/7] FROM docker.io/library/python:3.14-alpine@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67
+#14 resolve docker.io/library/python:3.14-alpine@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67 0.1s done
+#14 DONE 0.1s
+
+#15 [airflow-scheduler stage-1 1/8] FROM docker.io/apache/airflow:3.2.2-python3.12@sha256:bbe58e3204d550ab98dbf738a42c0e6663c455357ecd0e2d1440ef9cb6a75f00
+#15 resolve docker.io/apache/airflow:3.2.2-python3.12@sha256:bbe58e3204d550ab98dbf738a42c0e6663c455357ecd0e2d1440ef9cb6a75f00
+#15 resolve docker.io/apache/airflow:3.2.2-python3.12@sha256:bbe58e3204d550ab98dbf738a42c0e6663c455357ecd0e2d1440ef9cb6a75f00 0.1s done
+#15 DONE 0.1s
+
+#16 [api uv 1/1] FROM ghcr.io/astral-sh/uv:0.8.24@sha256:1d31be550ff927957472b2a491dc3de1ea9b5c2d319a9cea5b6a48021e2990a6
+#16 resolve ghcr.io/astral-sh/uv:0.8.24@sha256:1d31be550ff927957472b2a491dc3de1ea9b5c2d319a9cea5b6a48021e2990a6 0.1s done
+#16 DONE 0.1s
+
+#17 [api builder 2/7] WORKDIR /app
+#17 CACHED
+
+#18 [api builder 3/7] RUN apk add --no-cache build-base libffi-dev openssl-dev
+#18 CACHED
+
+#19 [api builder 4/7] COPY --from=uv /uv /uvx /usr/local/bin/
+#19 CACHED
+
+#20 [api builder 5/7] COPY pyproject.toml uv.lock ./
+#20 CACHED
+
+#21 [airflow-scheduler uv 1/1] FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f
+#21 resolve ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f 0.1s done
+#21 DONE 0.1s
+
+#22 [airflow-scheduler stage-1 3/8] WORKDIR /opt/airflow/law
+#22 CACHED
+
+#23 [airflow-scheduler stage-1 2/8] COPY --from=uv /uv /usr/local/bin/uv
+#23 CACHED
+
+#24 [airflow-scheduler stage-1 4/8] COPY --chown=airflow:root pyproject.toml uv.lock ./
+#24 CACHED
+
+#25 [api builder 6/7] COPY src ./src
+#25 DONE 0.1s
+
+#26 [airflow-scheduler stage-1 5/8] COPY --chown=airflow:root src ./src
+#26 DONE 0.1s
+
+#27 [airflow-scheduler stage-1 6/8] COPY --chown=airflow:root config ./config
+#27 DONE 0.1s
+
+#28 [api builder 7/7] RUN uv sync --frozen --no-dev --no-editable
+#28 0.497 Using CPython 3.14.10 interpreter at: /usr/local/bin/python3
+#28 0.498 Creating virtual environment at: .venv
+#28 0.520    Building be-chatbot-law @ file:///app
+#28 0.900 Downloading zstandard (5.1MiB)
+#28 0.904 Downloading tiktoken (1.2MiB)
+#28 0.904 Downloading numpy (17.5MiB)
+#28 0.907 Downloading pydantic-core (2.3MiB)
+#28 0.910 Downloading sqlalchemy (4.4MiB)
+#28 0.913 Downloading pycryptodome (4.0MiB)
+#28 0.914 Downloading grpcio (7.5MiB)
+#28 0.917 Downloading uvloop (4.0MiB)
+#28 0.918 Downloading openai (1.3MiB)
+#28 ...
+
+#29 [airflow-scheduler stage-1 7/8] RUN uv sync --frozen --no-dev --no-editable --extra crawler
+#29 0.223 warning: `VIRTUAL_ENV=/home/airflow/.local` does not match the project environment path `/opt/airflow/law-venv` and will be ignored; use `--active` to target the active environment instead
+#29 0.375 Using CPython 3.12.13 interpreter at: /usr/python/bin/python3
+#29 0.376 Creating virtual environment at: /opt/airflow/law-venv
+#29 0.400    Building be-chatbot-law @ file:///opt/airflow/law
+#29 0.763 Downloading grpcio (6.5MiB)
+#29 0.763 Downloading zstandard (5.3MiB)
+#29 0.771 Downloading uvloop (4.2MiB)
+#29 0.772 Downloading pycryptodome (3.3MiB)
+#29 0.773 Downloading sqlalchemy (4.5MiB)
+#29 0.775 Downloading numpy (15.9MiB)
+#29 0.777 Downloading pydantic-core (2.0MiB)
+#29 0.790 Downloading tiktoken (1.1MiB)
+#29 0.791 Downloading lxml (5.0MiB)
+#29 0.792 Downloading openai (1.3MiB)
+#29 2.049  Downloaded tiktoken
+#29 2.105  Downloaded openai
+#29 2.462  Downloaded pydantic-core
+#29 2.869  Downloaded pycryptodome
+#29 2.989       Built be-chatbot-law @ file:///opt/airflow/law
+#29 3.125  Downloaded uvloop
+#29 3.184  Downloaded sqlalchemy
+#29 3.258  Downloaded lxml
+#29 3.276  Downloaded zstandard
+#29 3.382  Downloaded grpcio
+#29 3.890  Downloaded numpy
+#29 3.891 Prepared 75 packages in 3.50s
+#29 4.779 Installed 75 packages in 887ms
+#29 4.779  + alembic==1.20.1
+#29 4.779  + annotated-doc==0.0.4
+#29 4.779  + annotated-types==0.7.0
+#29 4.779  + anyio==4.13.0
+#29 4.779  + argon2-cffi==25.1.0
+#29 4.779  + argon2-cffi-bindings==26.2.0
+#29 4.779  + be-chatbot-law==0.1.0 (from file:///opt/airflow/law)
+#29 4.779  + beautifulsoup4==4.14.3
+#29 4.779  + certifi==2026.5.20
+#29 4.779  + cffi==2.1.1
+#29 4.779  + charset-normalizer==3.4.7
+#29 4.779  + click==8.4.1
+#29 4.779  + distro==1.9.0
+#29 4.779  + fastapi==0.136.3
+#29 4.779  + grpcio==1.80.0
+#29 4.779  + h11==0.16.0
+#29 4.779  + h2==4.3.0
+#29 4.780  + hpack==4.1.0
+#29 4.780  + httpcore==1.0.9
+#29 4.780  + httptools==0.8.0
+#29 4.780  + httpx==0.28.1
+#29 4.780  + hyperframe==6.1.0
+#29 4.780  + idna==3.16
+#29 4.780  + jiter==0.15.0
+#29 4.780  + jsonpatch==1.33
+#29 4.780  + jsonpointer==3.1.1
+#29 4.780  + langchain-core==1.4.0
+#29 4.780  + langchain-protocol==0.0.15
+#29 4.780  + langgraph==1.2.2
+#29 4.780  + langgraph-checkpoint==4.1.1
+#29 4.780  + langgraph-prebuilt==1.1.0
+#29 4.780  + langgraph-sdk==0.3.15
+#29 4.780  + langsmith==0.8.6
+#29 4.780  + lxml==6.1.1
+#29 4.780  + mako==1.4.3
+#29 4.780  + markupsafe==3.0.4
+#29 4.780  + minio==7.2.20
+#29 4.780  + numpy==2.4.6
+#29 4.781  + openai==2.38.0
+#29 4.781  + orjson==3.11.9
+#29 4.781  + ormsgpack==1.12.2
+#29 4.781  + packaging==26.2
+#29 4.781  + portalocker==3.2.0
+#29 4.781  + protobuf==7.35.0
+#29 4.781  + psycopg==3.3.9
+#29 4.781  + pycparser==3.12
+#29 4.781  + pycryptodome==4.6.0
+#29 4.781  + pydantic==2.13.4
+#29 4.781  + pydantic-core==2.46.4
+#29 4.781  + pypdf==6.12.1
+#29 4.781  + python-docx==1.2.0
+#29 4.781  + python-dotenv==1.2.2
+#29 4.781  + pyyaml==6.0.3
+#29 4.781  + qdrant-client==1.18.0
+#29 4.781  + redis==8.0.0
+#29 4.782  + regex==2026.5.9
+#29 4.782  + requests==2.34.2
+#29 4.782  + requests-toolbelt==1.0.0
+#29 4.782  + sniffio==1.3.1
+#29 4.782  + soupsieve==2.8.4
+#29 4.782  + sqlalchemy==2.1.9
+#29 4.782  + starlette==1.1.0
+#29 4.782  + tenacity==9.1.4
+#29 4.782  + tiktoken==0.13.0
+#29 4.782  + tqdm==4.67.3
+#29 4.782  + typing-extensions==4.15.0
+#29 4.782  + typing-inspection==0.4.2
+#29 4.782  + urllib3==2.7.0
+#29 4.782  + uuid-utils==0.16.0
+#29 4.782  + uvicorn==0.48.0
+#29 4.782  + uvloop==0.22.1
+#29 4.782  + watchfiles==1.2.0
+#29 4.782  + websockets==16.0
+#29 4.782  + xxhash==3.7.0
+#29 4.782  + zstandard==0.25.0
+#29 DONE 5.2s
+
+#30 [airflow-scheduler stage-1 8/8] COPY --chown=airflow:root dags /opt/airflow/dags
+#30 DONE 0.2s
+
+#28 [api builder 7/7] RUN uv sync --frozen --no-dev --no-editable
+#28 5.580       Built be-chatbot-law @ file:///app
+#28 9.099  Downloading tiktoken
+#28 9.420  Downloading openai
+#28 11.09  Downloading pydantic-core
+#28 13.60  Downloading uvloop
+#28 13.63  Downloading pycryptodome
+#28 13.82  Downloading sqlalchemy
+#28 14.25  Downloading zstandard
+#28 14.96  Downloading grpcio
+#28 ...
+
+#31 [airflow-scheduler] exporting to image
+#31 exporting layers 9.7s done
+#31 exporting manifest sha256:9f0ceebadc8cca32fc5ec5bfeadc29528e029e9df85d0c0d733872af5de08839 0.0s done
+#31 exporting config sha256:dfb007eaa02ec1a973ddaca75683c1b2250f0c18bf96479c6fd9d6e0360ae412 0.0s done
+#31 exporting attestation manifest sha256:bbce60a509caf627177496ee198daf73e9e3d0e08f174ca7794ccb1e217513d9 0.0s done
+#31 exporting manifest list sha256:b23fa2999b98fab843df1b63fea556283fc989cebd4e77bd1e59154e92fe402a 0.0s done
+#31 naming to docker.io/library/be-chatbot-law-airflow:local
+#31 naming to docker.io/library/be-chatbot-law-airflow:local done
+#31 unpacking to docker.io/library/be-chatbot-law-airflow:local
+#31 ...
+
+#28 [api builder 7/7] RUN uv sync --frozen --no-dev --no-editable
+#28 16.14  Downloading numpy
+#28 16.14 Prepared 70 packages in 15.62s
+#28 16.32 Installed 70 packages in 183ms
+#28 17.72 Bytecode compiled 3877 files in 1.40s
+#28 17.72  + alembic==1.20.1
+#28 17.72  + annotated-doc==0.0.4
+#28 17.72  + annotated-types==0.7.0
+#28 17.72  + anyio==4.13.0
+#28 17.72  + argon2-cffi==25.1.0
+#28 17.72  + argon2-cffi-bindings==26.2.0
+#28 17.72  + be-chatbot-law==0.1.0 (from file:///app)
+#28 17.72  + certifi==2026.5.20
+#28 17.72  + cffi==2.1.1
+#28 17.73  + charset-normalizer==3.4.7
+#28 17.73  + click==8.4.1
+#28 17.73  + distro==1.9.0
+#28 17.73  + fastapi==0.136.3
+#28 17.73  + grpcio==1.80.0
+#28 17.73  + h11==0.16.0
+#28 17.73  + h2==4.3.0
+#28 17.73  + hpack==4.1.0
+#28 17.73  + httpcore==1.0.9
+#28 17.73  + httptools==0.8.0
+#28 17.73  + httpx==0.28.1
+#28 17.73  + hyperframe==6.1.0
+#28 17.73  + idna==3.16
+#28 17.73  + jiter==0.15.0
+#28 17.73  + jsonpatch==1.33
+#28 17.73  + jsonpointer==3.1.1
+#28 17.73  + langchain-core==1.4.0
+#28 17.73  + langchain-protocol==0.0.15
+#28 17.73  + langgraph==1.2.2
+#28 17.73  + langgraph-checkpoint==4.1.1
+#28 17.73  + langgraph-prebuilt==1.1.0
+#28 17.73  + langgraph-sdk==0.3.15
+#28 17.73  + langsmith==0.8.6
+#28 17.73  + mako==1.4.3
+#28 17.73  + markupsafe==3.0.4
+#28 17.73  + minio==7.2.20
+#28 17.73  + numpy==2.4.6
+#28 17.73  + openai==2.38.0
+#28 17.73  + orjson==3.11.9
+#28 17.73  + ormsgpack==1.12.2
+#28 17.73  + packaging==26.2
+#28 17.73  + portalocker==3.2.0
+#28 17.73  + protobuf==7.35.0
+#28 17.73  + psycopg==3.3.9
+#28 17.73  + pycparser==3.12
+#28 17.73  + pycryptodome==4.6.0
+#28 17.73  + pydantic==2.13.4
+#28 17.73  + pydantic-core==2.46.4
+#28 17.73  + python-dotenv==1.2.2
+#28 17.73  + pyyaml==6.0.3
+#28 17.73  + qdrant-client==1.18.0
+#28 17.73  + redis==8.0.0
+#28 17.73  + regex==2026.5.9
+#28 17.73  + requests==2.34.2
+#28 17.73  + requests-toolbelt==1.0.0
+#28 17.73  + sniffio==1.3.1
+#28 17.73  + sqlalchemy==2.1.9
+#28 17.73  + starlette==1.1.0
+#28 17.73  + tenacity==9.1.4
+#28 17.73  + tiktoken==0.13.0
+#28 17.73  + tqdm==4.67.3
+#28 17.73  + typing-extensions==4.15.0
+#28 17.73  + typing-inspection==0.4.2
+#28 17.73  + urllib3==2.7.0
+#28 17.73  + uuid-utils==0.16.0
+#28 17.73  + uvicorn==0.48.0
+#28 17.73  + uvloop==0.22.1
+#28 17.73  + watchfiles==1.2.0
+#28 17.73  + websockets==16.0
+#28 17.73  + xxhash==3.7.0
+#28 17.73  + zstandard==0.25.0
+#28 DONE 18.1s
+
+#31 [airflow-scheduler] exporting to image
+#31 ...
+
+#32 [api runtime 3/8] RUN apk add --no-cache libpq binutils     && ln -s libpq.so.5 /usr/lib/libpq.so     && addgroup -S appuser && adduser -S -G appuser -h /app appuser
+#32 CACHED
+
+#33 [api runtime 4/8] COPY --from=builder /app/.venv /app/.venv
+#33 ...
+
+#31 [airflow-scheduler] exporting to image
+#31 unpacking to docker.io/library/be-chatbot-law-airflow:local 4.2s done
+#31 DONE 14.1s
+
+#34 [airflow-scheduler] resolving provenance for metadata file
+#34 DONE 0.0s
+
+#33 [api runtime 4/8] COPY --from=builder /app/.venv /app/.venv
+#33 DONE 1.6s
+
+#35 [api runtime 5/8] COPY config ./config
+#35 DONE 0.1s
+
+#36 [api runtime 6/8] COPY alembic.ini ./
+#36 DONE 0.1s
+
+#37 [api runtime 7/8] COPY migrations ./migrations
+#37 DONE 0.1s
+
+#38 [api runtime 8/8] COPY src ./src
+#38 DONE 0.1s
+
+#39 [api] exporting to image
+#39 exporting layers
+#39 exporting layers 5.2s done
+#39 exporting manifest sha256:a0ca4ea9ec0a61a00061f6dbfcc41a9d39f156749604a430bbbdf52cd532f20c 0.0s done
+#39 exporting config sha256:e78640936fd7b9a17310ab1a9a9d88958e502b67fd94cd8afeb000b7b9d8a207 0.0s done
+#39 exporting attestation manifest sha256:355d1e0f392d266450597f2dea4790c32aed2689552c9cf0a99ddfc468ff8f0d 0.0s done
+#39 exporting manifest list sha256:21ff51b8647e77e526d85f7bde5c5eb0df36dd146106df431b2a9f3e75f30914 0.0s done
+#39 naming to docker.io/library/be-chatbot-law-api:local
+#39 naming to docker.io/library/be-chatbot-law-api:local done
+#39 unpacking to docker.io/library/be-chatbot-law-api:local
+#39 unpacking to docker.io/library/be-chatbot-law-api:local 3.2s done
+#39 DONE 8.6s
+
+#40 [api] resolving provenance for metadata file
+#40 DONE 0.0s
+ Image be-chatbot-law-api:local Built 
+ Image be-chatbot-law-airflow:local Built 

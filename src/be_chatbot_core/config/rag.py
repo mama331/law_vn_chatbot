@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -35,7 +37,7 @@ def load_rag_settings(path: Path) -> RAGSettings:
 
     return RAGSettings(
         retrieval_config=Path(raw.get("retrieval_config", RAGSettings.retrieval_config)),
-        answer_model=str(raw.get("answer_model", RAGSettings.answer_model)),
+        answer_model=os.environ.get("AI_ANSWER_MODEL") or str(raw.get("answer_model", RAGSettings.answer_model)),
         temperature=float(raw.get("temperature", RAGSettings.temperature)),
         max_output_tokens=int(raw.get("max_output_tokens", RAGSettings.max_output_tokens)),
         max_context_tokens=int(raw.get("max_context_tokens", RAGSettings.max_context_tokens)),

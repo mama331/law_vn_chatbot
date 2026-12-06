@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -31,8 +33,8 @@ def load_retrieval_settings(path: Path) -> RetrievalSettings:
     qdrant_raw = raw.get("qdrant", {}) or {}
     return RetrievalSettings(
         chunks_file=Path(raw.get("chunks_file", RetrievalSettings.chunks_file)),
-        model=str(raw.get("model", RetrievalSettings.model)),
-        dimensions=int(dimensions) if dimensions is not None else None,
+        model=os.environ.get("AI_EMBEDDING_MODEL") or str(raw.get("model", RetrievalSettings.model)),
+        dimensions=int(os.environ.get("AI_EMBEDDING_DIMENSIONS") or dimensions) if (os.environ.get("AI_EMBEDDING_DIMENSIONS") or dimensions) else None,
         top_k=int(raw.get("top_k", RetrievalSettings.top_k)),
         candidate_k=int(raw.get("candidate_k", RetrievalSettings.candidate_k)),
         hybrid=bool(raw.get("hybrid", RetrievalSettings.hybrid)),

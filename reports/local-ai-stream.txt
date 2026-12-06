@@ -1,0 +1,1619 @@
+event: status
+data: {"message": "Đang kiểm tra bộ nhớ đệm..."}
+
+event: status
+data: {"message": "Đang tìm nguồn phù hợp..."}
+
+event: sources
+data: {"sources": [{"index": 1, "score": 0.9967661061009425, "document_title": "Luật Doanh nghiệp số 59/2020/QH14", "article": "Điều 24. Điều lệ công ty", "section": "Chương II", "source_url": "https://vbpl.vn/van-ban/trung-uong/luat-doanh-nghiep-so-59-2020-qh14--142847", "chunk_id": "e310ca27-1c76-564d-b5d5-af6e0ae24b99", "document_id": "vbpl-142847"}, {"index": 2, "score": 0.7650235323187229, "document_title": "Thông tư số 04/2024/TT-BQP sửa đổi, bổ sung một số điều của Thông tư số 155/2019/TT-BQP ngày 15 tháng 10 năm 2019 của Bộ trưởng Bộ Quốc phòng về hướng dẫn chuyển doanh nghiệp nhà nước và công ty trách nhiệm hữu hạn một thành viên do doanh nghiệp nhà nước đầu tư 100% vốn điều lệ thuộc Bộ Quốc phòng thành công ty cổ phần và Thông tư số 156/2019/TT-BQP ngày 15 tháng 10 năm 2019 của Bộ trưởng Bộ Quốc phòng hướng dẫn thực hiện chuyển nhượng phần vốn nhà nước đầu tư tại công ty cổ phần do Bộ Quốc phòng là cơ quan đại diện chủ sở hữu", "article": "", "section": "", "source_url": "https://vbpl.vn/van-ban/trung-uong/thong-tu-so-04-2024-tt-bqp-sua-oi-bo-sung-mot-so-ieu-cua-thong-tu-so-155-2019-tt-bqp-ngay-15-thang-10-nam-2019-cua-bo-truong-bo-quoc-phong-ve-huong-dan-chuyen-doanh-nghiep-nha-nuoc-va-cong-ty-trach-nhiem-huu-han-mot-thanh-vien-do-doanh-nghiep-nha-nuoc-au-tu-100-von-ieu-le-thuoc-bo-quoc-phong-thanh-cong-ty-co-phan-va-thong-tu-so-156-2019-tt-bqp-ngay-15-thang-10-nam-2019-cua-bo-truong-bo-quoc-phong-huong-dan-thuc-hien-chuyen-nhuong-phan-von-nha-nuoc-au-tu-tai-cong-ty-co-phan-do-bo-quoc-phong-la-co-quan-ai-dien-chu-so-huu--164941", "chunk_id": "56f53a5c-d9cc-527d-ba51-2a365068b533", "document_id": "vbpl-164941"}, {"index": 3, "score": 0.763656471701748, "document_title": "Luật Quản lý và đầu tư vốn nhà nước tại doanh nghiệp số 68/2025/QH15", "article": "Điều 59. Quy định chuyển tiếp", "section": "Chương VIII", "source_url": "https://vbpl.vn/van-ban/trung-uong/luat-quan-ly-va-au-tu-von-nha-nuoc-tai-doanh-nghiep-so-68-2025-qh15--179942", "chunk_id": "1c0f7c9d-e367-5e14-94c7-469305928a30", "document_id": "vbpl-179942"}, {"index": 4, "score": 0.7520852423590113, "document_title": "Luật Doanh nghiệp số 59/2020/QH14", "article": "", "section": "", "source_url": "https://vbpl.vn/van-ban/trung-uong/luat-doanh-nghiep-so-59-2020-qh14--142847", "chunk_id": "0be1e444-4763-5174-a09b-6f848086c3f8", "document_id": "vbpl-142847"}]}
+
+event: status
+data: {"message": "Đang soạn câu trả lời..."}
+
+event: delta
+data: {"text": "C"}
+
+event: delta
+data: {"text": "âu"}
+
+event: delta
+data: {"text": " trả"}
+
+event: delta
+data: {"text": " lời"}
+
+event: delta
+data: {"text": ":\n"}
+
+event: delta
+data: {"text": "Đ"}
+
+event: delta
+data: {"text": "i"}
+
+event: delta
+data: {"text": "ều"}
+
+event: delta
+data: {"text": " lệ"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": " the"}
+
+event: delta
+data: {"text": "o"}
+
+event: delta
+data: {"text": " Luật"}
+
+event: delta
+data: {"text": " Do"}
+
+event: delta
+data: {"text": "anh"}
+
+event: delta
+data: {"text": " nghiệp"}
+
+event: delta
+data: {"text": " số"}
+
+event: delta
+data: {"text": " "}
+
+event: delta
+data: {"text": "5"}
+
+event: delta
+data: {"text": "9"}
+
+event: delta
+data: {"text": "/"}
+
+event: delta
+data: {"text": "2"}
+
+event: delta
+data: {"text": "0"}
+
+event: delta
+data: {"text": "2"}
+
+event: delta
+data: {"text": "0"}
+
+event: delta
+data: {"text": "/Q"}
+
+event: delta
+data: {"text": "H"}
+
+event: delta
+data: {"text": "1"}
+
+event: delta
+data: {"text": "4"}
+
+event: delta
+data: {"text": " quy"}
+
+event: delta
+data: {"text": " định"}
+
+event: delta
+data: {"text": " b"}
+
+event: delta
+data: {"text": "ao"}
+
+event: delta
+data: {"text": " gồm"}
+
+event: delta
+data: {"text": " các"}
+
+event: delta
+data: {"text": " nội"}
+
+event: delta
+data: {"text": " dung"}
+
+event: delta
+data: {"text": " chủ"}
+
+event: delta
+data: {"text": " yếu"}
+
+event: delta
+data: {"text": " sau"}
+
+event: delta
+data: {"text": ":\n\n"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": " T"}
+
+event: delta
+data: {"text": "ên"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " địa"}
+
+event: delta
+data: {"text": " chỉ"}
+
+event: delta
+data: {"text": " trụ"}
+
+event: delta
+data: {"text": " sở"}
+
+event: delta
+data: {"text": " chính"}
+
+event: delta
+data: {"text": " của"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": ";"}
+
+event: delta
+data: {"text": " tên"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " địa"}
+
+event: delta
+data: {"text": " chỉ"}
+
+event: delta
+data: {"text": " chi"}
+
+event: delta
+data: {"text": " nh"}
+
+event: delta
+data: {"text": "ánh"}
+
+event: delta
+data: {"text": " và"}
+
+event: delta
+data: {"text": " văn"}
+
+event: delta
+data: {"text": " phòng"}
+
+event: delta
+data: {"text": " đại"}
+
+event: delta
+data: {"text": " diện"}
+
+event: delta
+data: {"text": " ("}
+
+event: delta
+data: {"text": "n"}
+
+event: delta
+data: {"text": "ếu"}
+
+event: delta
+data: {"text": " có"}
+
+event: delta
+data: {"text": ");\n"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": " Ng"}
+
+event: delta
+data: {"text": "ành"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " nghề"}
+
+event: delta
+data: {"text": " k"}
+
+event: delta
+data: {"text": "inh"}
+
+event: delta
+data: {"text": " do"}
+
+event: delta
+data: {"text": "anh"}
+
+event: delta
+data: {"text": ";\n"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": " V"}
+
+event: delta
+data: {"text": "ốn"}
+
+event: delta
+data: {"text": " điều"}
+
+event: delta
+data: {"text": " lệ"}
+
+event: delta
+data: {"text": ";"}
+
+event: delta
+data: {"text": " tổng"}
+
+event: delta
+data: {"text": " số"}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " phần"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " loại"}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " phần"}
+
+event: delta
+data: {"text": " và"}
+
+event: delta
+data: {"text": " mệnh"}
+
+event: delta
+data: {"text": " giá"}
+
+event: delta
+data: {"text": " từng"}
+
+event: delta
+data: {"text": " loại"}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " phần"}
+
+event: delta
+data: {"text": " đối"}
+
+event: delta
+data: {"text": " với"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " phần"}
+
+event: delta
+data: {"text": ";\n"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": " Họ"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " tên"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " địa"}
+
+event: delta
+data: {"text": " chỉ"}
+
+event: delta
+data: {"text": " liên"}
+
+event: delta
+data: {"text": " lạc"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " quốc"}
+
+event: delta
+data: {"text": " tịch"}
+
+event: delta
+data: {"text": " của"}
+
+event: delta
+data: {"text": " thành"}
+
+event: delta
+data: {"text": " viên"}
+
+event: delta
+data: {"text": " hợp"}
+
+event: delta
+data: {"text": " danh"}
+
+event: delta
+data: {"text": " đối"}
+
+event: delta
+data: {"text": " với"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": " hợp"}
+
+event: delta
+data: {"text": " danh"}
+
+event: delta
+data: {"text": ";"}
+
+event: delta
+data: {"text": " của"}
+
+event: delta
+data: {"text": " chủ"}
+
+event: delta
+data: {"text": " sở"}
+
+event: delta
+data: {"text": " hữu"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " thành"}
+
+event: delta
+data: {"text": " viên"}
+
+event: delta
+data: {"text": " đối"}
+
+event: delta
+data: {"text": " với"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": " trách"}
+
+event: delta
+data: {"text": " nhiệm"}
+
+event: delta
+data: {"text": " hữu"}
+
+event: delta
+data: {"text": " hạn"}
+
+event: delta
+data: {"text": ";"}
+
+event: delta
+data: {"text": " của"}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " đông"}
+
+event: delta
+data: {"text": " sáng"}
+
+event: delta
+data: {"text": " lập"}
+
+event: delta
+data: {"text": " đối"}
+
+event: delta
+data: {"text": " với"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " phần"}
+
+event: delta
+data: {"text": "."}
+
+event: delta
+data: {"text": " Phần"}
+
+event: delta
+data: {"text": " vốn"}
+
+event: delta
+data: {"text": " góp"}
+
+event: delta
+data: {"text": " và"}
+
+event: delta
+data: {"text": " giá"}
+
+event: delta
+data: {"text": " trị"}
+
+event: delta
+data: {"text": " vốn"}
+
+event: delta
+data: {"text": " góp"}
+
+event: delta
+data: {"text": " của"}
+
+event: delta
+data: {"text": " mỗi"}
+
+event: delta
+data: {"text": " thành"}
+
+event: delta
+data: {"text": " viên"}
+
+event: delta
+data: {"text": " đối"}
+
+event: delta
+data: {"text": " với"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": " trách"}
+
+event: delta
+data: {"text": " nhiệm"}
+
+event: delta
+data: {"text": " hữu"}
+
+event: delta
+data: {"text": " hạn"}
+
+event: delta
+data: {"text": " và"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": " hợp"}
+
+event: delta
+data: {"text": " danh"}
+
+event: delta
+data: {"text": "."}
+
+event: delta
+data: {"text": " Số"}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " phần"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " loại"}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " phần"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " mệnh"}
+
+event: delta
+data: {"text": " giá"}
+
+event: delta
+data: {"text": " từng"}
+
+event: delta
+data: {"text": " loại"}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " phần"}
+
+event: delta
+data: {"text": " của"}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " đông"}
+
+event: delta
+data: {"text": " sáng"}
+
+event: delta
+data: {"text": " lập"}
+
+event: delta
+data: {"text": " đối"}
+
+event: delta
+data: {"text": " với"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " phần"}
+
+event: delta
+data: {"text": ";\n"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": " Qu"}
+
+event: delta
+data: {"text": "y"}
+
+event: delta
+data: {"text": "ền"}
+
+event: delta
+data: {"text": " và"}
+
+event: delta
+data: {"text": " nghĩa"}
+
+event: delta
+data: {"text": " vụ"}
+
+event: delta
+data: {"text": " của"}
+
+event: delta
+data: {"text": " thành"}
+
+event: delta
+data: {"text": " viên"}
+
+event: delta
+data: {"text": " đối"}
+
+event: delta
+data: {"text": " với"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": " trách"}
+
+event: delta
+data: {"text": " nhiệm"}
+
+event: delta
+data: {"text": " hữu"}
+
+event: delta
+data: {"text": " hạn"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": " hợp"}
+
+event: delta
+data: {"text": " danh"}
+
+event: delta
+data: {"text": ";"}
+
+event: delta
+data: {"text": " của"}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " đông"}
+
+event: delta
+data: {"text": " đối"}
+
+event: delta
+data: {"text": " với"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " phần"}
+
+event: delta
+data: {"text": ";\n"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": " Cơ"}
+
+event: delta
+data: {"text": " cấu"}
+
+event: delta
+data: {"text": " tổ"}
+
+event: delta
+data: {"text": " chức"}
+
+event: delta
+data: {"text": " quản"}
+
+event: delta
+data: {"text": " lý"}
+
+event: delta
+data: {"text": ";\n"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": " Số"}
+
+event: delta
+data: {"text": " lượng"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " chức"}
+
+event: delta
+data: {"text": " danh"}
+
+event: delta
+data: {"text": " quản"}
+
+event: delta
+data: {"text": " lý"}
+
+event: delta
+data: {"text": " và"}
+
+event: delta
+data: {"text": " quyền"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " nghĩa"}
+
+event: delta
+data: {"text": " vụ"}
+
+event: delta
+data: {"text": " của"}
+
+event: delta
+data: {"text": " người"}
+
+event: delta
+data: {"text": " đại"}
+
+event: delta
+data: {"text": " diện"}
+
+event: delta
+data: {"text": " the"}
+
+event: delta
+data: {"text": "o"}
+
+event: delta
+data: {"text": " pháp"}
+
+event: delta
+data: {"text": " luật"}
+
+event: delta
+data: {"text": " của"}
+
+event: delta
+data: {"text": " do"}
+
+event: delta
+data: {"text": "anh"}
+
+event: delta
+data: {"text": " nghiệp"}
+
+event: delta
+data: {"text": ";"}
+
+event: delta
+data: {"text": " phân"}
+
+event: delta
+data: {"text": " ch"}
+
+event: delta
+data: {"text": "ia"}
+
+event: delta
+data: {"text": " quyền"}
+
+event: delta
+data: {"text": " và"}
+
+event: delta
+data: {"text": " nghĩa"}
+
+event: delta
+data: {"text": " vụ"}
+
+event: delta
+data: {"text": " của"}
+
+event: delta
+data: {"text": " người"}
+
+event: delta
+data: {"text": " đại"}
+
+event: delta
+data: {"text": " diện"}
+
+event: delta
+data: {"text": " the"}
+
+event: delta
+data: {"text": "o"}
+
+event: delta
+data: {"text": " pháp"}
+
+event: delta
+data: {"text": " luật"}
+
+event: delta
+data: {"text": " trong"}
+
+event: delta
+data: {"text": " trường"}
+
+event: delta
+data: {"text": " hợp"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": " có"}
+
+event: delta
+data: {"text": " nhiều"}
+
+event: delta
+data: {"text": " hơn"}
+
+event: delta
+data: {"text": " một"}
+
+event: delta
+data: {"text": " người"}
+
+event: delta
+data: {"text": " đại"}
+
+event: delta
+data: {"text": " diện"}
+
+event: delta
+data: {"text": " the"}
+
+event: delta
+data: {"text": "o"}
+
+event: delta
+data: {"text": " pháp"}
+
+event: delta
+data: {"text": " luật"}
+
+event: delta
+data: {"text": ";\n"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": " Thể"}
+
+event: delta
+data: {"text": " thức"}
+
+event: delta
+data: {"text": " thông"}
+
+event: delta
+data: {"text": " qua"}
+
+event: delta
+data: {"text": " quyết"}
+
+event: delta
+data: {"text": " định"}
+
+event: delta
+data: {"text": " của"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": ";"}
+
+event: delta
+data: {"text": " nguyên"}
+
+event: delta
+data: {"text": " tắc"}
+
+event: delta
+data: {"text": " giải"}
+
+event: delta
+data: {"text": " quyết"}
+
+event: delta
+data: {"text": " tran"}
+
+event: delta
+data: {"text": "h"}
+
+event: delta
+data: {"text": " chấp"}
+
+event: delta
+data: {"text": " nội"}
+
+event: delta
+data: {"text": " bộ"}
+
+event: delta
+data: {"text": ";\n"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": " C"}
+
+event: delta
+data: {"text": "ăn"}
+
+event: delta
+data: {"text": " cứ"}
+
+event: delta
+data: {"text": " và"}
+
+event: delta
+data: {"text": " phương"}
+
+event: delta
+data: {"text": " pháp"}
+
+event: delta
+data: {"text": " xác"}
+
+event: delta
+data: {"text": " định"}
+
+event: delta
+data: {"text": " tiền"}
+
+event: delta
+data: {"text": " lương"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " thù"}
+
+event: delta
+data: {"text": " la"}
+
+event: delta
+data: {"text": "o"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " thưởng"}
+
+event: delta
+data: {"text": " của"}
+
+event: delta
+data: {"text": " người"}
+
+event: delta
+data: {"text": " quản"}
+
+event: delta
+data: {"text": " lý"}
+
+event: delta
+data: {"text": " và"}
+
+event: delta
+data: {"text": " Ki"}
+
+event: delta
+data: {"text": "ểm"}
+
+event: delta
+data: {"text": " soát"}
+
+event: delta
+data: {"text": " viên"}
+
+event: delta
+data: {"text": ";\n"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": " Trường"}
+
+event: delta
+data: {"text": " hợp"}
+
+event: delta
+data: {"text": " thành"}
+
+event: delta
+data: {"text": " viên"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " đông"}
+
+event: delta
+data: {"text": " có"}
+
+event: delta
+data: {"text": " quyền"}
+
+event: delta
+data: {"text": " yêu"}
+
+event: delta
+data: {"text": " cầu"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": " m"}
+
+event: delta
+data: {"text": "ua"}
+
+event: delta
+data: {"text": " lại"}
+
+event: delta
+data: {"text": " phần"}
+
+event: delta
+data: {"text": " vốn"}
+
+event: delta
+data: {"text": " góp"}
+
+event: delta
+data: {"text": " đối"}
+
+event: delta
+data: {"text": " với"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": " trách"}
+
+event: delta
+data: {"text": " nhiệm"}
+
+event: delta
+data: {"text": " hữu"}
+
+event: delta
+data: {"text": " hạn"}
+
+event: delta
+data: {"text": " hoặc"}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " phần"}
+
+event: delta
+data: {"text": " đối"}
+
+event: delta
+data: {"text": " với"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": " cổ"}
+
+event: delta
+data: {"text": " phần"}
+
+event: delta
+data: {"text": ";\n"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": " Nguyên"}
+
+event: delta
+data: {"text": " tắc"}
+
+event: delta
+data: {"text": " phân"}
+
+event: delta
+data: {"text": " ch"}
+
+event: delta
+data: {"text": "ia"}
+
+event: delta
+data: {"text": " lợi"}
+
+event: delta
+data: {"text": " nhuận"}
+
+event: delta
+data: {"text": " sau"}
+
+event: delta
+data: {"text": " thuế"}
+
+event: delta
+data: {"text": " và"}
+
+event: delta
+data: {"text": " xử"}
+
+event: delta
+data: {"text": " lý"}
+
+event: delta
+data: {"text": " l"}
+
+event: delta
+data: {"text": "ỗ"}
+
+event: delta
+data: {"text": " trong"}
+
+event: delta
+data: {"text": " k"}
+
+event: delta
+data: {"text": "inh"}
+
+event: delta
+data: {"text": " do"}
+
+event: delta
+data: {"text": "anh"}
+
+event: delta
+data: {"text": ";\n"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": " Trường"}
+
+event: delta
+data: {"text": " hợp"}
+
+event: delta
+data: {"text": " giải"}
+
+event: delta
+data: {"text": " thể"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " trình"}
+
+event: delta
+data: {"text": " tự"}
+
+event: delta
+data: {"text": " giải"}
+
+event: delta
+data: {"text": " thể"}
+
+event: delta
+data: {"text": " và"}
+
+event: delta
+data: {"text": " thủ"}
+
+event: delta
+data: {"text": " tục"}
+
+event: delta
+data: {"text": " than"}
+
+event: delta
+data: {"text": "h"}
+
+event: delta
+data: {"text": " lý"}
+
+event: delta
+data: {"text": " tài"}
+
+event: delta
+data: {"text": " sản"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": ";\n"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": " Thể"}
+
+event: delta
+data: {"text": " thức"}
+
+event: delta
+data: {"text": " sửa"}
+
+event: delta
+data: {"text": " đổi"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " bổ"}
+
+event: delta
+data: {"text": " sung"}
+
+event: delta
+data: {"text": " Điều"}
+
+event: delta
+data: {"text": " lệ"}
+
+event: delta
+data: {"text": " công"}
+
+event: delta
+data: {"text": " ty"}
+
+event: delta
+data: {"text": ".\n\n"}
+
+event: delta
+data: {"text": "C"}
+
+event: delta
+data: {"text": "ăn"}
+
+event: delta
+data: {"text": " cứ"}
+
+event: delta
+data: {"text": ":\n"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": " ["}
+
+event: delta
+data: {"text": "1"}
+
+event: delta
+data: {"text": "]"}
+
+event: delta
+data: {"text": " Luật"}
+
+event: delta
+data: {"text": " Do"}
+
+event: delta
+data: {"text": "anh"}
+
+event: delta
+data: {"text": " nghiệp"}
+
+event: delta
+data: {"text": " số"}
+
+event: delta
+data: {"text": " "}
+
+event: delta
+data: {"text": "5"}
+
+event: delta
+data: {"text": "9"}
+
+event: delta
+data: {"text": "/"}
+
+event: delta
+data: {"text": "2"}
+
+event: delta
+data: {"text": "0"}
+
+event: delta
+data: {"text": "2"}
+
+event: delta
+data: {"text": "0"}
+
+event: delta
+data: {"text": "/Q"}
+
+event: delta
+data: {"text": "H"}
+
+event: delta
+data: {"text": "1"}
+
+event: delta
+data: {"text": "4"}
+
+event: delta
+data: {"text": ","}
+
+event: delta
+data: {"text": " Điều"}
+
+event: delta
+data: {"text": " "}
+
+event: delta
+data: {"text": "2"}
+
+event: delta
+data: {"text": "4"}
+
+event: delta
+data: {"text": ".\n\n"}
+
+event: delta
+data: {"text": "Nguồn"}
+
+event: delta
+data: {"text": ":\n"}
+
+event: delta
+data: {"text": "["}
+
+event: delta
+data: {"text": "1"}
+
+event: delta
+data: {"text": "]"}
+
+event: delta
+data: {"text": " https"}
+
+event: delta
+data: {"text": "://"}
+
+event: delta
+data: {"text": "vb"}
+
+event: delta
+data: {"text": "pl"}
+
+event: delta
+data: {"text": ".vn"}
+
+event: delta
+data: {"text": "/v"}
+
+event: delta
+data: {"text": "an"}
+
+event: delta
+data: {"text": "-b"}
+
+event: delta
+data: {"text": "an"}
+
+event: delta
+data: {"text": "/tr"}
+
+event: delta
+data: {"text": "ung"}
+
+event: delta
+data: {"text": "-u"}
+
+event: delta
+data: {"text": "ong"}
+
+event: delta
+data: {"text": "/"}
+
+event: delta
+data: {"text": "lu"}
+
+event: delta
+data: {"text": "at"}
+
+event: delta
+data: {"text": "-do"}
+
+event: delta
+data: {"text": "anh"}
+
+event: delta
+data: {"text": "-n"}
+
+event: delta
+data: {"text": "gh"}
+
+event: delta
+data: {"text": "ie"}
+
+event: delta
+data: {"text": "p"}
+
+event: delta
+data: {"text": "-so"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": "5"}
+
+event: delta
+data: {"text": "9"}
+
+event: delta
+data: {"text": "-"}
+
+event: delta
+data: {"text": "2"}
+
+event: delta
+data: {"text": "0"}
+
+event: delta
+data: {"text": "2"}
+
+event: delta
+data: {"text": "0"}
+
+event: delta
+data: {"text": "-q"}
+
+event: delta
+data: {"text": "h"}
+
+event: delta
+data: {"text": "1"}
+
+event: delta
+data: {"text": "4"}
+
+event: delta
+data: {"text": "--"}
+
+event: delta
+data: {"text": "1"}
+
+event: delta
+data: {"text": "4"}
+
+event: delta
+data: {"text": "2"}
+
+event: delta
+data: {"text": "8"}
+
+event: delta
+data: {"text": "4"}
+
+event: delta
+data: {"text": "7"}
+
+event: done
+data: {"answer": "Câu trả lời:\nĐiều lệ công ty theo Luật Doanh nghiệp số 59/2020/QH14 quy định bao gồm các nội dung chủ yếu sau:\n\n- Tên, địa chỉ trụ sở chính của công ty; tên, địa chỉ chi nhánh và văn phòng đại diện (nếu có);\n- Ngành, nghề kinh doanh;\n- Vốn điều lệ; tổng số cổ phần, loại cổ phần và mệnh giá từng loại cổ phần đối với công ty cổ phần;\n- Họ, tên, địa chỉ liên lạc, quốc tịch của thành viên hợp danh đối với công ty hợp danh; của chủ sở hữu công ty, thành viên đối với công ty trách nhiệm hữu hạn; của cổ đông sáng lập đối với công ty cổ phần. Phần vốn góp và giá trị vốn góp của mỗi thành viên đối với công ty trách nhiệm hữu hạn và công ty hợp danh. Số cổ phần, loại cổ phần, mệnh giá từng loại cổ phần của cổ đông sáng lập đối với công ty cổ phần;\n- Quyền và nghĩa vụ của thành viên đối với công ty trách nhiệm hữu hạn, công ty hợp danh; của cổ đông đối với công ty cổ phần;\n- Cơ cấu tổ chức quản lý;\n- Số lượng, chức danh quản lý và quyền, nghĩa vụ của người đại diện theo pháp luật của doanh nghiệp; phân chia quyền và nghĩa vụ của người đại diện theo pháp luật trong trường hợp công ty có nhiều hơn một người đại diện theo pháp luật;\n- Thể thức thông qua quyết định của công ty; nguyên tắc giải quyết tranh chấp nội bộ;\n- Căn cứ và phương pháp xác định tiền lương, thù lao, thưởng của người quản lý và Kiểm soát viên;\n- Trường hợp thành viên, cổ đông có quyền yêu cầu công ty mua lại phần vốn góp đối với công ty trách nhiệm hữu hạn hoặc cổ phần đối với công ty cổ phần;\n- Nguyên tắc phân chia lợi nhuận sau thuế và xử lý lỗ trong kinh doanh;\n- Trường hợp giải thể, trình tự giải thể và thủ tục thanh lý tài sản công ty;\n- Thể thức sửa đổi, bổ sung Điều lệ công ty.\n\nCăn cứ:\n- [1] Luật Doanh nghiệp số 59/2020/QH14, Điều 24.\n\nNguồn:\n[1] https://vbpl.vn/van-ban/trung-uong/luat-doanh-nghiep-so-59-2020-qh14--142847", "sources": [{"index": 1, "score": 0.9967661061009425, "document_title": "Luật Doanh nghiệp số 59/2020/QH14", "article": "Điều 24. Điều lệ công ty", "section": "Chương II", "source_url": "https://vbpl.vn/van-ban/trung-uong/luat-doanh-nghiep-so-59-2020-qh14--142847", "chunk_id": "e310ca27-1c76-564d-b5d5-af6e0ae24b99", "document_id": "vbpl-142847"}, {"index": 2, "score": 0.7650235323187229, "document_title": "Thông tư số 04/2024/TT-BQP sửa đổi, bổ sung một số điều của Thông tư số 155/2019/TT-BQP ngày 15 tháng 10 năm 2019 của Bộ trưởng Bộ Quốc phòng về hướng dẫn chuyển doanh nghiệp nhà nước và công ty trách nhiệm hữu hạn một thành viên do doanh nghiệp nhà nước đầu tư 100% vốn điều lệ thuộc Bộ Quốc phòng thành công ty cổ phần và Thông tư số 156/2019/TT-BQP ngày 15 tháng 10 năm 2019 của Bộ trưởng Bộ Quốc phòng hướng dẫn thực hiện chuyển nhượng phần vốn nhà nước đầu tư tại công ty cổ phần do Bộ Quốc phòng là cơ quan đại diện chủ sở hữu", "article": "", "section": "", "source_url": "https://vbpl.vn/van-ban/trung-uong/thong-tu-so-04-2024-tt-bqp-sua-oi-bo-sung-mot-so-ieu-cua-thong-tu-so-155-2019-tt-bqp-ngay-15-thang-10-nam-2019-cua-bo-truong-bo-quoc-phong-ve-huong-dan-chuyen-doanh-nghiep-nha-nuoc-va-cong-ty-trach-nhiem-huu-han-mot-thanh-vien-do-doanh-nghiep-nha-nuoc-au-tu-100-von-ieu-le-thuoc-bo-quoc-phong-thanh-cong-ty-co-phan-va-thong-tu-so-156-2019-tt-bqp-ngay-15-thang-10-nam-2019-cua-bo-truong-bo-quoc-phong-huong-dan-thuc-hien-chuyen-nhuong-phan-von-nha-nuoc-au-tu-tai-cong-ty-co-phan-do-bo-quoc-phong-la-co-quan-ai-dien-chu-so-huu--164941", "chunk_id": "56f53a5c-d9cc-527d-ba51-2a365068b533", "document_id": "vbpl-164941"}, {"index": 3, "score": 0.763656471701748, "document_title": "Luật Quản lý và đầu tư vốn nhà nước tại doanh nghiệp số 68/2025/QH15", "article": "Điều 59. Quy định chuyển tiếp", "section": "Chương VIII", "source_url": "https://vbpl.vn/van-ban/trung-uong/luat-quan-ly-va-au-tu-von-nha-nuoc-tai-doanh-nghiep-so-68-2025-qh15--179942", "chunk_id": "1c0f7c9d-e367-5e14-94c7-469305928a30", "document_id": "vbpl-179942"}, {"index": 4, "score": 0.7520852423590113, "document_title": "Luật Doanh nghiệp số 59/2020/QH14", "article": "", "section": "", "source_url": "https://vbpl.vn/van-ban/trung-uong/luat-doanh-nghiep-so-59-2020-qh14--142847", "chunk_id": "0be1e444-4763-5174-a09b-6f848086c3f8", "document_id": "vbpl-142847"}], "interaction_id": "e72e56016f9c49d990dffe5092e11eaa", "corpus_version": "31c3295fbe7d58d68f774acf0de7bbe5"}

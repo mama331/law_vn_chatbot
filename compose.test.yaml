@@ -1,0 +1,21 @@
+services:
+  integration-tests:
+    extends:
+      file: compose.yaml
+      service: airflow-scheduler
+    profiles: [test]
+    entrypoint: [/usr/local/bin/uv]
+    command: [run, --frozen, --group, dev, --extra, crawler, pytest, /tests/integration, -v, -s, -o, cache_dir=/tmp/pytest-cache, --junitxml=/reports/integration.xml]
+    environment:
+      RUN_DOCKER_INTEGRATION: "1"
+      PYTHONPATH: /opt/airflow/law/src
+      UV_PROJECT_ENVIRONMENT: /tmp/test-venv
+      OPENAI_API_KEY: test-placeholder-no-network
+    depends_on:
+      qdrant: {condition: service_started}
+      redis: {condition: service_started}
+    volumes:
+      - ./tests:/tests:ro
+      - ./src:/opt/airflow/law/src:ro
+      - ./scripts:/scripts:ro
+      - ./reports:/reports

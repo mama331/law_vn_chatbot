@@ -1,0 +1,19 @@
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+warning: accessing absolute path `C:/Windows/fonts\timesi.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\timesbd.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\times.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\timesbi.ttf`; build may not be reproducible in other environments
+warning: lineno.sty:296: Invalid UTF-8 byte or sequence at line 296 replaced by U+FFFD.
+warning: bao-cao-thuc-hanh.tex:68: Underfull \hbox (badness 10000) in paragraph at lines 67--68
+note: Rerunning TeX because "bao-cao-thuc-hanh.lof" changed ...
+warning: lineno.sty:296: Invalid UTF-8 byte or sequence at line 296 replaced by U+FFFD.
+warning: bao-cao-thuc-hanh.tex:68: Underfull \hbox (badness 10000) in paragraph at lines 67--68
+note: Rerunning TeX because "bao-cao-thuc-hanh.toc" changed ...
+warning: lineno.sty:296: Invalid UTF-8 byte or sequence at line 296 replaced by U+FFFD.
+warning: bao-cao-thuc-hanh.tex:68: Underfull \hbox (badness 10000) in paragraph at lines 67--68
+note: Running xdvipdfmx ...
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Writing `output/pdf\bao-cao-thuc-hanh.pdf` (189.6875 KiB)
+note: Writing `output/pdf\bao-cao-thuc-hanh.log` (37.443359375 KiB)
+note: Skipped writing 5 intermediate files (use --keep-intermediates to keep them)

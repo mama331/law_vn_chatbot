@@ -1,0 +1,30 @@
+x-local-ai: &local-ai
+  OPENAI_API_KEY: ollama
+  OPENAI_BASE_URL: http://ollama:11434/v1
+  AI_ANSWER_MODEL: qwen2.5:7b
+  AI_EMBEDDING_MODEL: bge-m3
+  AI_EMBEDDING_DIMENSIONS: "1024"
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    gpus: all
+    environment:
+      OLLAMA_CONTEXT_LENGTH: "16384"
+    volumes: [ollama-data:/root/.ollama]
+    ports: ["127.0.0.1:11434:11434"]
+  api:
+    environment: *local-ai
+  app-init:
+    environment: *local-ai
+  airflow-init:
+    environment: *local-ai
+  airflow-api:
+    environment: *local-ai
+  airflow-scheduler:
+    environment: *local-ai
+  airflow-dag-processor:
+    environment: *local-ai
+
+volumes:
+  ollama-data:

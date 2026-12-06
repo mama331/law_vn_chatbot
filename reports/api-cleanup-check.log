@@ -1,0 +1,64 @@
+ Container be-chatbot-law-qdrant-1 Running 
+ Container be-chatbot-law-redis-1 Running 
+ Container be-chatbot-law-airflow-api-1 Running 
+ Container be-chatbot-law-minio-1 Running 
+ Container be-chatbot-law-postgres-1 Running 
+ Container be-chatbot-law-minio-1 Waiting 
+ Container be-chatbot-law-postgres-1 Waiting 
+ Container be-chatbot-law-minio-1 Healthy 
+ Container be-chatbot-law-postgres-1 Healthy 
+ Container be-chatbot-law-app-init-1 Starting 
+ Container be-chatbot-law-app-init-1 Started 
+ Container be-chatbot-law-app-init-1 Waiting 
+ Container be-chatbot-law-app-init-1 Exited 
+ Container be-chatbot-law-airflow-init-1 Starting 
+ Container be-chatbot-law-airflow-init-1 Started 
+ Container be-chatbot-law-airflow-init-1 Waiting 
+ Container be-chatbot-law-airflow-init-1 Exited 
+ Container be-chatbot-law-airflow-api-1 Waiting 
+ Container be-chatbot-law-airflow-api-1 Healthy 
+ Container be-chatbot-law-integration-tests-run-dfeac84aef27 Creating 
+ Container be-chatbot-law-integration-tests-run-dfeac84aef27 Created 
+warning: `VIRTUAL_ENV=/home/airflow/.local` does not match the project environment path `/tmp/test-venv` and will be ignored; use `--active` to target the active environment instead
+Using CPython 3.12.13 interpreter at: /usr/python/bin/python3
+Creating virtual environment at: /tmp/test-venv
+   Building be-chatbot-law @ file:///opt/airflow/law
+Downloading sqlalchemy (4.5MiB)
+Downloading grpcio (6.5MiB)
+Downloading zstandard (5.3MiB)
+Downloading numpy (15.9MiB)
+Downloading lxml (5.0MiB)
+Downloading uvloop (4.2MiB)
+Downloading pydantic-core (2.0MiB)
+Downloading pycryptodome (3.3MiB)
+Downloading pygments (1.2MiB)
+Downloading openai (1.3MiB)
+Downloading tiktoken (1.1MiB)
+ Downloaded pygments
+ Downloaded tiktoken
+ Downloaded openai
+ Downloaded pydantic-core
+ Downloaded pycryptodome
+ Downloaded uvloop
+      Built be-chatbot-law @ file:///opt/airflow/law
+ Downloaded sqlalchemy
+ Downloaded zstandard
+ Downloaded lxml
+ Downloaded grpcio
+ Downloaded numpy
+Installed 79 packages in 245ms
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../../tmp/test-venv/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /tmp/test-venv/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+test_pipeline.py::test_api_search_cache_sse_feedback_and_clear
+  /opt/airflow/law/src/be_chatbot_core/rag/cache.py:63: DeprecationWarning: Call to deprecated setex. (Use 'set' instead.) -- Deprecated since version 2.6.12.
+    self.client.setex(key, self.ttl_seconds, value)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 10 deselected, 2 warnings in 6.52s
